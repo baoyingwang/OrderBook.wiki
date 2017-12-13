@@ -4,7 +4,7 @@
 ## architecture
 1. matching engine will receive order request from restful api(by spring boot)
 2. jmeter is used to simulate banks, populate order book, and trigger latency data dump
-3. several columns . A order will flow like belo
+3. several columns . A order will flow like below
 recvEpochMS    - the time that arrives the web server.
 put2ReqQ   - time : arrive web server -> put it to the input request Q of matching engine
 pickANDmatch  - time : pit to input Q -> match done
@@ -21,6 +21,7 @@ addANDpickOutput - time : match done -> put to output Q -> pick up by consuming 
 3. try it on linux
 4. try diff sending rate
 5. evaluate whether reactor or DISCUPTOR should be used
+6. comparing with other libraries 
 
 ## Test Result
 
@@ -48,13 +49,13 @@ max    1.513153e+12   12.034000  467725.726000      30824.003000
 It took about 170~200 nano second in avg for each matching.
 baoying.orderbook.MatchingEnginePerfTest
 ```
-		int loopCount = 1000_000;
- 		List<MatchingEnginOutputMessageFlag> execReportsAsResult = new ArrayList<>();
-		List<OrderBookDelta> orderbookDeltasAsResult = new ArrayList<>();
-		long start = System.nanoTime();
-		for(int i=0; i<loopCount; i++ ){
-			_exchange.match(new ExecutingOrder(b_160_1mio,System.nanoTime()),offerBook,bidBook,execReportsAsResult, orderbookDeltasAsResult);
-		}
-		long end = System.nanoTime();
-		System.out.println("avg nano second per matching:" + (end - start)/loopCount);
+int loopCount = 1000_000;
+List<MatchingEnginOutputMessageFlag> execReportsAsResult = new ArrayList<>();
+List<OrderBookDelta> orderbookDeltasAsResult = new ArrayList<>();
+long start = System.nanoTime();
+for(int i=0; i<loopCount; i++ ){
+	_exchange.match(new ExecutingOrder(b_160_1mio,System.nanoTime()),offerBook,bidBook,execReportsAsResult, orderbookDeltasAsResult);
+}
+long end = System.nanoTime();
+System.out.println("avg nano second per matching:" + (end - start)/loopCount);
 ```
