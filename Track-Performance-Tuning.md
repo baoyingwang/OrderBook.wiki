@@ -1,7 +1,7 @@
 
-Dec 13 , 2017 
+# Dec 13 , 2017 
 
-architecture
+## architecture
 1. matching engine will receive order request from restful api(by spring boot)
 2. jmeter is used to simulate banks, populate order book, and trigger latency data dump
 3. several columns . A order will flow like belo
@@ -10,17 +10,24 @@ put2ReqQ   - time : arrive web server -> put it to the input request Q of matchi
 pickANDmatch  - time : pit to input Q -> match done
 addANDpickOutput - time : match done -> put to output Q -> pick up by consuming thread
 
-test case 
+## test case 
 1. background order- 120 order/minutes - 40 banks( 20 sending bid, and 20 sending offer)
 2. latency order 2 order/minutes - 5 banks to send bid order - only calculate the latency on these orders
 3. order book is populated in advance as setup step. It will let both background order and latency order fill in single execution.
 
-TODO 
+## TODO 
 1. split the pickANDmatch  into 2 parts 1) put to input Q -> pick from input Q 2) match
 2. whether any relationship with minor GC(full GC)
 3. try it on linux
 4. try diff sending rate
 5. evaluate whether reactor or DISCUPTOR should be used
+
+## Test Result
+
+1. build a fat jar: gradle shadowJar
+2. start java -jar BaoyingOrderBookFat-2017-12-13_202535.636-all.jar
+3. run jmeter - OrderBook\src\test\resources\jmeter\OrderBook.jmx
+4. check test  result ~\log\LatencyData_OverallStart_20171213_075645.7Z.csv, ~\log\LatencySummary_OverallStart_20171213_075645.7Z.json.txt
 
 ```
 unit : macro seconds ( 1/1000,000). I will use better name in later test report
@@ -35,4 +42,19 @@ min    1.513152e+12    0.000000       8.752000          7.658000
 75%    1.513153e+12    2.188000    1248.337750         90.071500
 max    1.513153e+12   12.034000  467725.726000      30824.003000
 
+```
+
+## Note - for pure matching performance - 170~200 nano second in avg. And each System.nanoTime() will take about 12 nano second in avg. My code get nano time many times. Not high priority but should be noted.
+It took about 170~200 nano second in avg for each matching.
+baoying.orderbook.MatchingEnginePerfTest
+```
+		int loopCount = 1000_000;
+ 		List<MatchingEnginOutputMessageFlag> execReportsAsResult = new ArrayList<>();
+		List<OrderBookDelta> orderbookDeltasAsResult = new ArrayList<>();
+		long start = System.nanoTime();
+		for(int i=0; i<loopCount; i++ ){
+			_exchange.match(new ExecutingOrder(b_160_1mio,System.nanoTime()),offerBook,bidBook,execReportsAsResult, orderbookDeltasAsResult);
+		}
+		long end = System.nanoTime();
+		System.out.println("avg nano second per matching:" + (end - start)/loopCount);
 ```
