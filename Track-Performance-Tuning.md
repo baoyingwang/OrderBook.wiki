@@ -18,7 +18,7 @@ addANDpickOutput - time : match done -> put to output Q -> pick up by consuming 
 ## TODO 
 1. split the pickANDmatch  into 2 parts 1) put to input Q -> pick from input Q 2) match
 2. whether any relationship with minor GC(full GC)
-3. try it on linux
+3. try it on linux (I have only linux VM , on windows 7 virtual box. What's the diff between linux on VM, and the linux on direct hardware)
 4. try diff sending rate
 5. evaluate whether reactor or DISCUPTOR should be used
 6. comparing with other libraries 
