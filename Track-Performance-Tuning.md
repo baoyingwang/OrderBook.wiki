@@ -1,9 +1,13 @@
 # Note for performance tunie
 * don't  rush to change the code. Profiling and analyze current report firstly. If you have some ideas, note them.
 - I stopped myself to continuously change the code for performance(because I have many ideas on how to tune it). Analyze the output, and evaluate your ideas. 
-* 
+* the visualvm cpu sampling and profiling does not work for such ultra latency test because
+. the calculation of how long a method use cpu in a period is meaningless. We hope to track the latency of each message processing.
+. the sampling rate(every 50 ms?) is too big.
+. the profiling instrument will cause performance impact. 
 
-# Dec 14, 2017
+
+# Dec 14, 2017 - glad to have a one day vacation to tune this engine
 1. only record latency(nanoTime) for latency orders
 2. refactor to return Tuple, rather than as part of parameters in match method
 3. add time on picking order from input Q
@@ -33,6 +37,7 @@ addANDpickOutput - time : match done -> put to output Q -> pick up by consuming 
 * evaluate whether reactor or DISCUPTOR should be used
 * comparing with other libraries 
 * record CPU usage - see JVM trouble shooting summary on how to do that with linux command. I suspect the large latencies were caused by GC.
+* is it true that 32bit jvm faster than 64bit one?  try it.
 
 
 ## Test Result
