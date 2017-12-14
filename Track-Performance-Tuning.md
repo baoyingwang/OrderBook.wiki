@@ -1,3 +1,7 @@
+# Note for performance tunie
+* don't  rush to change the code. Profiling and analyze current report firstly. If you have some ideas, note them.
+- I stopped myself to continuously change the code for performance(because I have many ideas on how to tune it). Analyze the output, and evaluate your ideas. 
+* 
 
 # Dec 13 , 2017 
 
@@ -16,12 +20,14 @@ addANDpickOutput - time : match done -> put to output Q -> pick up by consuming 
 3. order book is populated in advance as setup step. It will let both background order and latency order fill in single execution.
 
 ## TODO 
-1. split the pickANDmatch  into 2 parts 1) put to input Q -> pick from input Q 2) match
-2. whether any relationship with minor GC(full GC)
-3. try it on linux (I have only linux VM , on windows 7 virtual box. What's the diff between linux on VM, and the linux on direct hardware)
-4. try diff sending rate
-5. evaluate whether reactor or DISCUPTOR should be used
-6. comparing with other libraries 
+* split the pickANDmatch  into 2 parts 1) put to input Q -> pick from input Q 2) match
+* whether any relationship with minor GC(full GC)
+* try it on linux (I have only linux VM , on windows 7 virtual box. What's the diff between linux on VM, and the linux on direct hardware)
+* try diff sending rate
+* evaluate whether reactor or DISCUPTOR should be used
+* comparing with other libraries 
+* record CPU usage - see JVM trouble shooting summary on how to do that with linux command. I suspect the large latencies were caused by GC.
+
 
 ## Test Result
 
