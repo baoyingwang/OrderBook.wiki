@@ -3,6 +3,12 @@
 - I stopped myself to continuously change the code for performance(because I have many ideas on how to tune it). Analyze the output, and evaluate your ideas. 
 * 
 
+# Dec 14, 2017
+1. only record latency(nanoTime) for latency orders
+2. refactor to return Tuple, rather than as part of parameters in match method
+3. add time on picking order from input Q
+4. only calculate the latency on taker side(by record related timestamps in filled execution report), since maker side maybe sit in book long time.
+
 # Dec 13 , 2017 
 
 ## architecture
