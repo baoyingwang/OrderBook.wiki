@@ -5,6 +5,7 @@
 . the calculation of how long a method use cpu in a period is meaningless. We hope to track the latency of each message processing.
 . the sampling rate(every 50 ms?) is too big.
 . the profiling instrument will cause performance impact. 
+* warm up is helpful in some case. Evaluate and try it.
 
 
 # Dec 14, 2017 - glad to have a one day vacation to tune this engine
