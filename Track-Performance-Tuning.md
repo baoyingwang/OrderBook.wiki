@@ -39,6 +39,24 @@ Test Data
 	"latency_data_count":173
 }
 
+YieldingWaitStrategy - low latency systems
+It took more CPU - around 60~70 on my win 7 (it is higher than the BusySpinWaitStrategy - 50%). But performance is not as good as BusySpinWaitStrategy)
+
+|type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
+|--|--|--|--|--|
+|count|207.0|207.0|207.0|207.0|
+|mean|0.6817004830917875|72.24446376811593|1.8214057971014497|241.23057487922708|
+|std|0.9510241271580121|277.02107637472824|0.5125362024298205|452.59852395855114|
+|min|0.0|1.094|0.364|2.187|
+|25%|0.365|5.104|1.459|11.668|
+|50%|0.729|5.47|1.823|13.491|
+|75%|0.729|6.563|2.188|490.9755|
+|90%|0.73|91.08500000000006|2.188|661.0024000000001|
+|95%|0.9840999999999959|538.4866999999999|2.552|757.9946|
+|99%|2.1442599999999983|1258.523119999999|2.917|1778.4871799999992|
+|max|11.303|2984.139|4.376|3777.211|
+|
+
 ```
 
 BTW: other enhancements
