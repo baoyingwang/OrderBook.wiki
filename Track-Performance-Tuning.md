@@ -26,6 +26,7 @@ Replace only pickFromInputQ with DISRUPTOR(+BusySpinWaitStrategy). We can see th
 |95%|1.094|8.751|2.917|634.457|
 |99%|1.459|514.2748|3.282|996.827399999999|
 |max|1.824|654.877|3.646|18588.879|
+
 note: this data has removed heading 50 latency data, avoid the warm up impact(which did impact-to be investigated).
 
 Test Data
