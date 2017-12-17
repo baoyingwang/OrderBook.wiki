@@ -34,6 +34,7 @@ From below result, we can see that(
 |max|7.658|17678.031|117.411|17108.478|
 
 Test Data
+```
 {
 	"start_time":"2017-12-16T13:21:32.485Z",
 	"rate_per_second":"4.37",
@@ -43,6 +44,7 @@ Test Data
 	"duration_in_second":1410,
 	"latency_data_count":479 (this is wrong, it includes header un-expectedly)
 }
+```
 
 # Dec 13 , 2017 
 
