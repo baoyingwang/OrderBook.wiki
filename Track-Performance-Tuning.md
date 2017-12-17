@@ -7,8 +7,29 @@
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case. Evaluate and try it.
 
+# Dec 17, 2017 - use LMAX DISRUPTOR since pick Q takes more time
 
-# Dec 14,15,16, 2017 - glad to have two day vacations, and weekend to tune this engine
+Replace only pickFromInputQ with DISRUPTOR(+BusySpinWaitStrategy). We can see the performance is improved signifigantly(see the  pickFromInputQ_us column). 
+* note: But CPU usage is high(50% for my 4 cores cpu - intel i7-6600u 2.60GHz)
+* note: similar performance with ArrayBlockingQueue, if default strategy(SleepingWaitStrategy) is used.
+|type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
+|--|--|--|--|--|
+|count|172.0|172.0|172.0|172.0|
+|mean|0.9072848837209302|232.97152906976743|3.0463488372093024|471.8725697674418|
+|std|0.6568787129393462|1572.4888987074648|2.277090689071463|2342.746827749816|
+|min|0.364|4.74|1.094|8.022|
+|25%|0.365|6.19875|1.823|11.668|
+|50%|0.729|6.928|2.188|13.856|
+|75%|1.094|8.387|2.917|19.325499999999998|
+|90%|1.786600000000002|18.523100000000007|5.469|725.3234|
+|95%|2.188|445.3599499999972|6.56345|1161.8046|
+|99%|2.764119999999994|6033.615089999981|12.889299999999958|11197.889049999918|
+|max|5.104|18345.67|17.866|22478.031|
+
+
+
+# Dec 14,15,16, 2017 - 
+Glad to have two day vacations, and weekend to tune this engine
 1. only record latency(nanoTime) for latency orders
 2. refactor to return Tuple, rather than as part of parameters in match method
 3. add time on picking order from input Q
@@ -16,8 +37,10 @@
 5. python scripts to calculate the statistics of latency
 6. GC output parsing java code
 
-From below result, we can see that(
+Got below result
 1. pick from Q(both input and output) took more time, and the matching  process is fast(avg 5.3 us, 95% 12 us)
+2. cpu usage is very low, since LinkedBlockingQueue is used.(similar test result with ArrayBlockingQueue, which is expected, but not used because I don't want introduce logic to control the out-of-capacity for this phase).
+3. cannot identify obvious relationship between GC(and app thread stop) with the spike Q picking latency
 
 |type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
 |--|--|--|--|--|
