@@ -8,11 +8,28 @@
 * warm up is helpful in some case. Evaluate and try it.
 
 
-# Dec 14, 2017 - glad to have a one day vacation to tune this engine
+# Dec 14~15~16, 2017 - glad to have two day vacations, and weekend to tune this engine
 1. only record latency(nanoTime) for latency orders
 2. refactor to return Tuple, rather than as part of parameters in match method
 3. add time on picking order from input Q
 4. only calculate the latency on taker side(by record related timestamps in filled execution report), since maker side maybe sit in book long time.
+5. python scripts to calculate the statistics of latency
+6. GC output parsing java code
+
+|type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
+|--|--|--|--|--|
+|count|478.0|478.0|478.0|478.0|
+mean,1.261725941422594,748.6533933054393,5.363443514644351,221.17526569037656
+std,1.3463244342974796,1932.4899826558315,6.229908042497636,1024.58946151024
+min,0.0,7.293,0.365,7.657
+25%,0.729,54.42100000000001,2.917,26.345
+50%,1.093,70.738,4.741,32.817
+75%,1.094,737.46525,5.47,63.9015
+90%,2.188,1559.7446,6.928000000000001,424.6493000000001
+95%,4.74,2685.687749999995,12.086749999999991,827.6025499999997
+99%,6.564,11369.258260000042,20.054229999999997,2907.322100000022
+max,7.658,17678.031,117.411,17108.478
+
 
 # Dec 13 , 2017 
 
