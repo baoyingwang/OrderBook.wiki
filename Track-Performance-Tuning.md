@@ -8,6 +8,7 @@
 * warm up is helpful in some case. Evaluate and try it.
 
 # Dec 17, 2017 - use LMAX DISRUPTOR since pick Q takes more time
+LMAX DISRUPTOR - https://github.com/LMAX-Exchange/disruptor/wiki/Getting-Started
 
 Replace only pickFromInputQ with DISRUPTOR(+BusySpinWaitStrategy). We can see the performance is improved signifigantly(see the  pickFromInputQ_us column). 
 * note: But CPU usage is high(50% for my 4 cores cpu - intel i7-6600u 2.60GHz)
