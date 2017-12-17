@@ -8,13 +8,16 @@
 * warm up is helpful in some case. Evaluate and try it.
 
 
-# Dec 14~15~16, 2017 - glad to have two day vacations, and weekend to tune this engine
+# Dec 14,15,16, 2017 - glad to have two day vacations, and weekend to tune this engine
 1. only record latency(nanoTime) for latency orders
 2. refactor to return Tuple, rather than as part of parameters in match method
 3. add time on picking order from input Q
 4. only calculate the latency on taker side(by record related timestamps in filled execution report), since maker side maybe sit in book long time.
 5. python scripts to calculate the statistics of latency
 6. GC output parsing java code
+
+From below result, we can see that(
+1. pick from Q(both input and output) took more time, and the matching  process is fast(avg 5.3 us, 95% 12 us)
 
 |type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
 |--|--|--|--|--|
@@ -29,6 +32,17 @@
 |95%|4.74|2685.687749999995|12.086749999999991|827.6025499999997|
 |99%|6.564|11369.258260000042|20.054229999999997|2907.322100000022|
 |max|7.658|17678.031|117.411|17108.478|
+
+Test Data
+{
+	"start_time":"2017-12-16T13:21:32.485Z",
+	"rate_per_second":"4.37",
+	"un-purged_latency_data_count":10,
+	"order_count":6166,
+	"end_time":"2017-12-16T13:45:02.681Z",
+	"duration_in_second":1410,
+	"latency_data_count":479 (this is wrong, it includes header un-expectedly)
+}
 
 # Dec 13 , 2017 
 
