@@ -27,7 +27,22 @@ Replace only pickFromInputQ with DISRUPTOR(+BusySpinWaitStrategy). We can see th
 |99%|2.764119999999994|6033.615089999981|12.889299999999958|11197.889049999918|
 |max|5.104|18345.67|17.866|22478.031|
 
+Test Data
+```
+{
+	"start_time":"2017-12-17T02:40:27.120Z",
+	"rate_per_second":"4.52",
+	"order_count":2203,
+	"end_time":"2017-12-17T02:48:35.018Z",
+	"duration_in_second":487,
+	"latency_data_count":173
+}
 
+```
+
+BTW: other enhancements
+* web monitor(http://localhost:8080/test_summary.html) support view latency(tail 400) as graph).
+* GC pause times are analyzed online, but not yet integrated the result to web monitor
 
 # Dec 14,15,16, 2017 - 
 Glad to have two day vacations, and weekend to tune this engine
