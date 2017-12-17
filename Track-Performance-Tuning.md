@@ -38,6 +38,7 @@ Test Data
 	"duration_in_second":487,
 	"latency_data_count":173
 }
+```
 
 YieldingWaitStrategy - low latency systems
 It took more CPU - around 60~70 on my win 7 (it is higher than the BusySpinWaitStrategy - 50%). But performance is not as good as BusySpinWaitStrategy)
@@ -57,7 +58,7 @@ It took more CPU - around 60~70 on my win 7 (it is higher than the BusySpinWaitS
 |max|11.303|2984.139|4.376|3777.211|
 
 
-```
+
 
 BTW: other enhancements
 * web monitor(http://localhost:8080/test_summary.html) support view latency(tail 400) as graph).
