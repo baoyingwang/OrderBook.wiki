@@ -12,6 +12,7 @@
 Replace only pickFromInputQ with DISRUPTOR(+BusySpinWaitStrategy). We can see the performance is improved signifigantly(see the  pickFromInputQ_us column). 
 * note: But CPU usage is high(50% for my 4 cores cpu - intel i7-6600u 2.60GHz)
 * note: similar performance with ArrayBlockingQueue, if default strategy(SleepingWaitStrategy) is used.
+
 |type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
 |--|--|--|--|--|
 |count|172.0|172.0|172.0|172.0|
