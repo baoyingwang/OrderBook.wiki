@@ -8,6 +8,11 @@ It is an OrderBook(Matching Engine).
 # Architecture
 ![architecture.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/architecture.png)
 
+Why not also use Disruptor on the output Q?
+- is it required so fast for the output Q, since order has already executed?
+- guava async event bus is rather easy to use. The code is clean.
+
+
 # Current Performance - Dec 18, 2017
 
 |type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
