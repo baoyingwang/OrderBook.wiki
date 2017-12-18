@@ -10,7 +10,7 @@ It is an OrderBook(Matching Engine).
 
 # Current Performance - Dec 18, 2017
 
-|typeput2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
+|type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
 |--|--|--|--|--|
 |count|449.0|449.0|449.0|449.0|
 |mean|0.626|268.639|1.603|194.84|
