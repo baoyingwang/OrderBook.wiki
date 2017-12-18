@@ -1,3 +1,14 @@
+# performance test design
+
+* latency orders are sent and measured, while background order are sending
+* jmeter is used to send orders(both latency order and background orders)
+* web monitor supports to see the current test status（aka test summary), e.g. start time, end time(current time), total orders( both background and latenty）, latency order count, tail 200 latency order latency data and chart. Angular is used to show data; c3chart is used for chart. 
+* latency data statistics are calculated by python, with pandas module. Just the basic data frame.describe( multi percentiles) is used. 
+* GC took time is also parsed on every web monitor refresh( test summary). Java code. TODO: use python rather than java.
+
+
+
+
 # Note for performance tunie
 * don't  rush to change the code. Profiling and analyze current report firstly. If you have some ideas, note them.
 - I stopped myself to continuously change the code for performance(because I have many ideas on how to tune it). Analyze the output, and evaluate your ideas. 
