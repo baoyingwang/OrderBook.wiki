@@ -10,7 +10,7 @@
 
 
 
-# Note for performance tunie
+# Note for performance tuning
 * don't  rush to change the code. Profiling and analyze current report firstly. If you have some ideas, note them.
 - I stopped myself to continuously change the code for performance(because I have many ideas on how to tune it). Analyze the output, and evaluate your ideas. 
 * the visualvm cpu sampling and profiling does not work for such ultra latency test because
