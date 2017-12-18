@@ -27,8 +27,9 @@ It is an OrderBook(Matching Engine).
 
 # Next
 1. performance tuning (GC, more stable performance, etc)
-2. complete the FIX interface
+2. complete the FIX interface (it should be simple to do that, based on my QFJTutorial code lines)
 3. complete place order part of Web Interface
+4. complete Marked Data Engine
 
 # How to use
 after clone, build a fat jar with gradle
