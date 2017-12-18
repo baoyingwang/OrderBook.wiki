@@ -1,6 +1,6 @@
 # performance test design
 
-* latency orders are sent and measured, while background order are sending
+* latency orders are sent and measured, while background order are sending. E.g. 2 latency orders per second, and 200 background orders per second.
 * on latency orders, the matching app will record the start/end time(sys nano) of each phase.
 * jmeter is used to send orders(both latency order and background orders)
 * web monitor supports to see the current test status（aka test summary), e.g. start time, end time(current time), total orders( both background and latenty）, latency order count, tail 200 latency order latency data and chart. Angular is used to show data; c3chart is used for chart. 
