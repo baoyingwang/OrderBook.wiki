@@ -45,6 +45,9 @@ gradle shadowJar
 Then start it
 ```
 java -jar the_generated_jar_file
+OR
+java -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps -XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:log/GC.txt -jar the_generated_jar_file
+
 ```
 
 
