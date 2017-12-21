@@ -33,8 +33,10 @@ Why not also use Disruptor on the output Q?
 # Next
 1. performance tuning (GC, more stable performance, etc)
 2. complete the FIX interface (it should be simple to do that, based on my QFJTutorial code lines)
+almost done - Dec 21, 2017. It support place order and receive streaming execution report. I am on the FIX test client. 
 3. complete place order part of Web Interface
 4. complete Marked Data Engine
+5. move some util to standalone project, e.g. FIX test tool, sys statistics collection etc. These can be shared to many other projects. (BTW - refer jitpack to share by github as repo / https://stackoverflow.com/questions/32654448/using-personal-library-hosted-on-github-as-gradle-dependency)
 
 # How to use
 after clone, build a fat jar with gradle
