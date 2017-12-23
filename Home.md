@@ -54,18 +54,19 @@ java -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps -XX:+Prin
 
 Populate OrderBook
 ```
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 112 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 113 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 114 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 115 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 116 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 112 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 113 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 114 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 115 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Bid -qty 50000000 -ordType Limit -px 116 -d 5
  
 
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 122 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 123 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 124 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 125 -d 5
-java -cp BaoyingOrderBookFat-2017-12-23_132855.797-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -n 1 -r 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 126 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 122 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 123 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 124 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 125 -d 5
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 126 -d 5
+
  
 ```
 
