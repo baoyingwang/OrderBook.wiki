@@ -69,13 +69,19 @@ java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.tes
 
 ```
 
-Send massive orders
+Send massive orders as background
 ```
 e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Buy
 java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_bid  -symbol USDJPY -side Bid   -qty 5 -ordType Market -d 600
 
 e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Sell
 java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_offer -symbol USDJPY -side Offer -qty 5 -ordType Market -d 600
+```
+
+Send those deals for latency test
+```
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 1 -client_prefix 'LTC$$_FIX'  -symbol USDJPY -side Bid   -qty 5 -ordType Market -d 600
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 1 -client_prefix 'LTC$$_FIX'  -symbol USDJPY -side Offer -qty 5 -ordType Market -d 600
 ```
 
 Check the order book(empty if you don't place order), and place order(not yet supported)
