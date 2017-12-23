@@ -67,7 +67,15 @@ java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.tes
 java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 125 -d 5
 java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 10 -client_prefix BACKGROUD_FIX_prepare -symbol USDJPY -side Offer -qty 50000000 -ordType Limit -px 126 -d 5
 
- 
+```
+
+Send massive orders
+```
+e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Buy
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_bid  -symbol USDJPY -side Bid   -qty 5 -ordType Market -d 600
+
+e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Sell
+java -cp BaoyingOrderBookFat-2017-12-23_140746.949-all.jar baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_offer -symbol USDJPY -side Offer -qty 5 -ordType Market -d 600
 ```
 
 Check the order book(empty if you don't place order), and place order(not yet supported)
