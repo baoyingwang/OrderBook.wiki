@@ -20,7 +20,54 @@
 * warm up is helpful in some case. Evaluate and try it.
 
 # Dec 25, 2017 - merry xrismas - in the past week, most time is on setup test harness
-btw - performance of single cpu is very very bad ( my vm was assigned with single cpu innitially)
+btw - performance of single cpu is very very bad ( my vm was assigned with single cpu initially)
+
+The higher load does NOT downgrade the match performance, but sometimes better.
+```
+==50 per second==Disruptor_SleepingWaitStrategy==
+	match_us
+count	1119
+mean	1.415006256
+std	1.429600041
+min	0.678
+25%	1.1065
+50%	1.237
+75%	1.431
+90%	1.6682
+95%	1.8635
+99%	6.13814
+max	31.187
+
+==300 per second==Disruptor_SleepingWaitStrategy==
+	match_us
+count	1117
+mean	2.241449418
+std	12.79731674
+min	0.182
+25%	1.267
+50%	1.436
+75%	1.609
+90%	1.7854
+95%	1.8972
+99%	7.62956
+max	259.085
+
+==500 per second==Disruptor_SleepingWaitStrategy==
+	match_us
+count	80
+mean	0.37455
+std	0.162982557
+min	0.161
+25%	0.24675
+50%	0.3405
+75%	0.45125
+90%	0.5663
+95%	0.6326
+99%	0.85409
+max	0.956
+
+
+```
 
 
 # Dec 18, 2017 - inputQ - LMAX DISRUPTOR(busy cpu) , outputQ -guava async event bus
