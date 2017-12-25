@@ -19,6 +19,10 @@
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case. Evaluate and try it.
 
+# Dec 25, 2017 - merry xrismas - in the past week, most time is on setup test harness
+btw - performance of single cpu is very very bad ( my vm was assigned with single cpu innitially)
+
+
 # Dec 18, 2017 - inputQ - LMAX DISRUPTOR(busy cpu) , outputQ -guava async event bus
 
 |type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
