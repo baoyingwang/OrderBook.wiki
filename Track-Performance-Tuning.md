@@ -13,6 +13,7 @@ note: jmeter is NOT used anymore, because web interface is too slow to send trad
 # TODO
 1. vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
 2. write a script to analyze/compare 2 different scenario(e.g. Disruptor Busy CPU and Blocking Queue). Currently, a script is prepared to analyze single scenario(post_parsing_all_zipped_output.sh and parseLatencyData.py)
+3. From the Dec 26 result, we can see the the GC on New Generation is very frequent. It is one of the direction to tune.
 
 # Findings
 
