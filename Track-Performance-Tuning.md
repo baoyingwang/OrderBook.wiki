@@ -1,4 +1,4 @@
-# performance test design
+# performance test design - TODO add a diagram 
 
 * latency orders are sent and measured, while background order are sending. E.g. 2 latency orders per second, and 200 background orders per second.
 * on latency orders, the matching app will record the start/end time(sys nano) of each phase.
