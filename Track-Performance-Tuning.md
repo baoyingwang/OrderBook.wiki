@@ -2,13 +2,17 @@
 
 * latency orders are sent and measured, while background order are sending. E.g. 2 latency orders per second, and 200 background orders per second.
 * on latency orders, the matching app will record the start/end time(sys nano) of each phase.
-* jmeter is used to send orders(both latency order and background orders)
+* FIX test tool(my own code) is used to send orders(both latency order and background orders)
 * web monitor supports to see the current test status（aka test summary), e.g. start time, end time(current time), total orders( both background and latenty）, latency order count, tail 200 latency order latency data and chart. Angular is used to show data; c3chart is used for chart. 
 * latency data statistics are calculated by python, with pandas module. Just the basic data frame.describe( multi percentiles) is used. 
 * GC took time is also parsed on every web monitor refresh( test summary). Java code. TODO: use python rather than java.
 
+note: jmeter is NOT used anymore, because web interface is too slow to send trades(TODO: why so slow?). FIX test tool is prepared(including related scripts - run_multi_scenarios.sh)
+
+
 # TODO
-## vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
+1. vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
+2. write a script to analyze/compare 2 different scenario(e.g. Disruptor Busy CPU and Blocking Queue). Currently, a script is prepared to analyze single scenario(post_parsing_all_zipped_output.sh and parseLatencyData.py)
 
 # Findings
 
