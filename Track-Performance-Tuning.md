@@ -7,6 +7,15 @@
 * latency data statistics are calculated by python, with pandas module. Just the basic data frame.describe( multi percentiles) is used. 
 * GC took time is also parsed on every web monitor refresh( test summary). Java code. TODO: use python rather than java.
 
+# TODO
+## vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
+
+# Findings
+
+## from test result of Dec 26, 2017
+1. the match_us is very stable on any load
+2. the pickFromOutputQ_us dramatically increases on load 500 order per second. It is related with the 1) thread model. Single thread on ER bus to update local cache(OMS) and to send external FIX tool. It can be mitigated by setup a new dedicated thread for sending orders to external FIX tool. 2) during high load, it prints much more logs 3) and memory usage are increasing, because the messages cannot be consumed in time
+3. no much difference between the Disruptor_BusySpinWaitStrategy and Disruptor_BusySpinWaitStrategy. The Disrtuptor document says BusySpinWaitStrategy is for low latency , and BusySpinWaitStrategy is for ultra low latency. We could only use BusySpinWaitStrategy for performance tuning, since they use similar resource(mainly on CPU) 
 
 
 
@@ -43,6 +52,12 @@ runtime VmName:Java HotSpot(TM) 64-Bit Server VM
 runtime VmVendor:Oracle Corporation
 runtime VmVersion:25.101-b13
 ```
+Summary
+1. the match_us is very stable on any load
+2. the pickFromOutputQ_us dramatically increases on load 500 order per second. It is related with the 1) thread model. Single thread on ER bus to update local cache(OMS) and to send external FIX tool. It can be mitigated by setup a new dedicated thread for sending orders to external FIX tool. 2) during high load, it prints much more logs 3) and memory usage are increasing, because the messages cannot be consumed in time
+3. no much difference between the Disruptor_BusySpinWaitStrategy and Disruptor_BusySpinWaitStrategy. The Disrtuptor document says BusySpinWaitStrategy is for low latency , and BusySpinWaitStrategy is for ultra low latency. We could only use BusySpinWaitStrategy for performance tuning, since they use similar resource(mainly on CPU) 
+
+
 ![BlockingQueue_X_bg200perSec_20171226_070806_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg200perSec_20171226_070806_duration600Sec_latency_overall.png)
 ![BlockingQueue_X_bg50perSec_20171226_063657_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg50perSec_20171226_063657_duration600Sec_latency_overall.png)
 ![Disruptor_BusySpinWaitStrategy_bg200perSec_20171226_064828_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_BusySpinWaitStrategy_bg200perSec_20171226_064828_duration300Sec_latency_overall.png)
