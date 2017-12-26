@@ -22,6 +22,27 @@
 # Dec 26, 2017 - merry xrismas - in the past week, most time is on setup test harness
 btw - performance of single cpu is very very bad ( my vm was assigned with single cpu initially)
 
+Test System Basic Info - It is a linux VM on win 7 64bit
+```
+gc Name 1:ParNew
+gc Name 1 Pool 1:Par Eden Space
+gc Name 1 Pool 2:Par Survivor Space
+gc Name 2:ConcurrentMarkSweep
+gc Name 2 Pool 1:Par Eden Space
+gc Name 2 Pool 2:Par Survivor Space
+gc Name 2 Pool 3:CMS Old Gen
+os Arch:amd64
+os AvailableProcessors:2
+os Name:Linux
+os Version:4.4.0-104-generic
+runtime Name:7716@BaoyingUbuntu
+runtime SpecName:Java Virtual Machine Specification
+runtime SpecVendor:Oracle Corporation
+runtime SpecVersion:1.8
+runtime VmName:Java HotSpot(TM) 64-Bit Server VM
+runtime VmVendor:Oracle Corporation
+runtime VmVersion:25.101-b13
+```
 ![BlockingQueue_X_bg200perSec_20171226_070806_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg200perSec_20171226_070806_duration600Sec_latency_overall.png)
 ![BlockingQueue_X_bg50perSec_20171226_063657_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg50perSec_20171226_063657_duration600Sec_latency_overall.png)
 ![Disruptor_BusySpinWaitStrategy_bg200perSec_20171226_064828_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_BusySpinWaitStrategy_bg200perSec_20171226_064828_duration300Sec_latency_overall.png)
