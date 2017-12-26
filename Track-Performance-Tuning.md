@@ -18,8 +18,10 @@ others?
 * better throughput tuning - the bottleneck it the pickFromOutputQ (event bus) - 1) thread model 2) is disk IO bottleneck? 3) is network bottleneck?
 
 Others
-##  vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
+
 ## write a script to analyze/compare 2 different scenario(e.g. Disruptor Busy CPU and Blocking Queue). Currently, a script is prepared to analyze single scenario(post_parsing_all_zipped_output.sh and parseLatencyData.py)
+
+##(DONE - Dec 26, 2017)  vmstat is recorded but not yet put to diagram. Update related script to include vmstat result (vmstat 5 -t >> vmstat_begin.from$(date '+%Y%m%d_%H%M%S').log &)
 
 # Findings
 
