@@ -45,8 +45,19 @@ Others
 # Dec 27, 2017 - better throughput - investigation on 500 msg/second
 The different strategies are similar on the test result. So, we just check one of them.
 Dumped the heap while re-running, and found that 
-- the OMS used too many memory(150M+). TODO: OMS should ignore latency orders. Right now, it only ignore background orders.
-- the FIX IO used too many memory(200M+). I suspect it is because of slow consumer issue. The FIX testtool clients cannot handle such high volume messages. TODO: re-test, after improving the performance of FIX testtool clients, e.g. switch multi threads, or improve the logging, or both. Right now, the testtool client has disable FIX storage.
+- the OMS used too many memory(200M+). TODO: OMS should ignore latency orders. Right now, it only ignore background orders.
+One instance of "baoying.orderbook.app.SimpleOMSEngine" loaded by "sun.misc.Launcher$AppClassLoader @ 0xcaf702a8" occupies 233,014,992 (30.12%) bytes. The memory is accumulated in one instance of "java.util.concurrent.ConcurrentHashMap$Node[]" loaded by "<system class loader>".
+
+
+- the FIX IO used too many memory(150M + 130M). I suspect it is because of slow consumer issue. The FIX testtool clients cannot handle such high volume messages. TODO: re-test, after improving the performance of FIX testtool clients, e.g. switch multi threads, or improve the logging, or both. Right now, the testtool client has disable FIX storage.
+One instance of "org.apache.mina.transport.socket.nio.NioSocketSession" loaded by "sun.misc.Launcher$AppClassLoader @ 0xcaf702a8" occupies 158,170,400 (20.45%) bytes. 
+One instance of "org.apache.mina.transport.socket.nio.NioSocketSession" loaded by "sun.misc.Launcher$AppClassLoader @ 0xcaf702a8" occupies 132,223,776 (17.09%) bytes. 
+
+- executor(since thread) of event bus queued too many tasks
+Since the FIX IO was blocked. The tasks(which invoke FIX IO) cannot proceed, then all queued here. We still need focus on FIX IO.
+One instance of "java.util.concurrent.ThreadPoolExecutor" loaded by "<system class loader>" occupies 154,390,240 (19.96%) bytes. The instance is referenced by com.google.common.eventbus.Subscriber$SynchronizedSubscriber @ 0xcc6ff340 , loaded by "sun.misc.Launcher$AppClassLoader @ 0xcaf702a8". 
+
+
 - the engine cannot handle messages after 2 minutes. You can see many metric changes at that time(around 07:44 - Blocking Q 500msg), e.g. vmstat memory cache(Linux vmstat命令实战详解
  https://www.cnblogs.com/ggjucheng/archive/2012/01/05/2312625.html)
 
