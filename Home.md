@@ -14,9 +14,10 @@ Why not also use Disruptor on the output Q?
 
 
 # Current Performance - Dec 28, 2017
-note: rate per second during test 2000 orders per second
+note: rate per second during test 5000 orders per second
 note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disruptor, which is also supported.
-![BlockingQueue_X_bg2000perSec_20171228_054815_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg2000perSec_20171228_054815_duration600Sec_latency_overall.png)
+note: it is tested on my ubuntu(a VM of win7 64bit). 2 cpu are assigned to this vm.
+![BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png)
 
 
 # Next
