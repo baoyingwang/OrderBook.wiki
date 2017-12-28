@@ -13,21 +13,10 @@ Why not also use Disruptor on the output Q?
 - guava async event bus is rather easy to use. The code is clean.
 
 
-# Current Performance - Dec 18, 2017
-
-|type|put2InputQ_us|pickFromInputQ_us|match_us|pickFromOutputQ_us|
-|--|--|--|--|--|
-|count|449.0|449.0|449.0|449.0|
-|mean|0.626|268.639|1.603|194.84|
-|std|0.5526|3131.712|2.628|550.56|
-|min|0.0|0.365|0.364|2.187|
-|25%|0.365|4.376|1.094|13.856|
-|50%|0.365|5.469|1.458|17.138|
-|75%|0.729|6.928|1.823|125.074|
-|90%|0.73|116.0304|2.188|564.0354|
-|95%|1.094|548.4284|2.917|737.3152|
-|99%|2.917|825.12152|5.13416|1923.83112|
-|max|6.563|50235.161|53.967|8923.994|
+# Current Performance - Dec 28, 2017
+note: rate per second during test 2000 orders per second
+note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disruptor, which is also supported.
+![BlockingQueue_X_bg2000perSec_20171228_054815_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg2000perSec_20171228_054815_duration600Sec_latency_overall.png)
 
 
 # Next
