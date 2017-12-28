@@ -42,6 +42,17 @@ Others
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case. Evaluate and try it.
 
+#Dec 28, 2017 - much better throughput after several important changes
+1. bug fix on the rate calc on test tool while bigger than 200;  Previously, it was not 500, but 4000 per second.
+2. OMS ignore latency order too; Memory usage is lower down.
+3. testtool use multi threads to avoid possible tcp block on huge traffic 
+
+See the test result on much higher load - 5000 orders per second
+![BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png)
+![Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_073938_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_073938_duration600Sec_latency_overall.png)
+
+
+
 # Dec 27, 2017 - better throughput - investigation on 500 msg/second
 The different strategies are similar on the test result. So, we just check one of them.
 Dumped the heap while re-running, and found that 
