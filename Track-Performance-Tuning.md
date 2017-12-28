@@ -110,10 +110,7 @@ note: looks like not easy to understand, if you haven't read the code or this wi
 ![Disruptor_YieldingWaitStrategy_bg200perSec_20171226_065500_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_YieldingWaitStrategy_bg200perSec_20171226_065500_duration300Sec_latency_overall.png)
 
 ## 500 per second on diff strategies(the system cannot handle this load. You can see it from the pickFromOutputQ_us sub-plot)
-![BlockingQueue_X_bg500perSec_20171226_074117_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg500perSec_20171226_074117_duration600Sec_latency_overall.png)
-![Disruptor_BusySpinWaitStrategy_bg500perSec_20171226_071941_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_BusySpinWaitStrategy_bg500perSec_20171226_071941_duration300Sec_latency_overall.png)
-![Disruptor_SleepingWaitStrategy_bg500perSec_20171226_073403_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_SleepingWaitStrategy_bg500perSec_20171226_073403_duration300Sec_latency_overall.png)
-![Disruptor_YieldingWaitStrategy_bg500perSec_20171226_072654_duration300Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/Disruptor_YieldingWaitStrategy_bg500perSec_20171226_072654_duration300Sec_latency_overall.png)
+diagrams are removed, since the testtool has a bug on rate calculation. It is rate is 4000+ during that, rather than expected 500.
 
 
 
