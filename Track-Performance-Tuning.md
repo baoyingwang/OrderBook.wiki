@@ -11,11 +11,12 @@ note: jmeter is NOT used anymore, because web interface is too slow to send trad
 
 
 # TODO
+* better throughput tuning - the bottleneck it the pickFromOutputQ (event bus) - 1) thread model 2) is disk IO bottleneck? 3) is network bottleneck?
+
 * better latency tuning 
 reduce young Gen GC - see Dec 26 test result(below)
 others?
 
-* better throughput tuning - the bottleneck it the pickFromOutputQ (event bus) - 1) thread model 2) is disk IO bottleneck? 3) is network bottleneck?
 
 Others
 
@@ -40,6 +41,17 @@ Others
 . the sampling rate(every 50 ms?) is too big.
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case. Evaluate and try it.
+
+# Dec 27, 2017 - better throughput - investigation on 500 msg/second
+The different strategies are similar on the test result. So, we just check one of them.
+Dumped the heap while re-running, and found that 
+- the OMS used too many memory(150M+). TODO: OMS should ignore latency orders. Right now, it only ignore background orders.
+- the FIX IO used too many memory(200M+). I suspect it is because of slow consumer issue. The FIX testtool clients cannot handle such high volume messages. TODO: re-test, after improving the performance of FIX testtool clients, e.g. switch multi threads, or improve the logging, or both. Right now, the testtool client has disable FIX storage.
+- the engine cannot handle messages after 2 minutes. You can see many metric changes at that time(around 07:44 - Blocking Q 500msg), e.g. vmstat memory cache(Linux vmstat命令实战详解
+ https://www.cnblogs.com/ggjucheng/archive/2012/01/05/2312625.html)
+
+![BlockingQueue_X_bg500perSec_20171226_074117_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171226_test_result/BlockingQueue_X_bg500perSec_20171226_074117_duration600Sec_latency_overall.png)
+
 
 # Dec 26, 2017 - merry xrismas - in the past week, most time is on setup test harness
 btw - performance of single cpu is very very bad ( my vm was assigned with single cpu initially)
