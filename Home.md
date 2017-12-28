@@ -19,6 +19,9 @@ note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disrupt
 note: it is tested on my ubuntu(a VM of win7 64bit). 2 cpu are assigned to this vm.
 ![BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png)
 
+another one with 30 minutes(1800) seconds
+![Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_122106_duration1800Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_122106_duration1800Sec_latency_overall.png)
+
 
 # Next
 1. performance tuning (GC, more stable performance, etc)
