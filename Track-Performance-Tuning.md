@@ -45,7 +45,7 @@ Others
 # Dec 29, 2017 - a little better with bigger young generation size, because of less minor GC
 
 | |young gen=150M| | | |young gen=1400M| | |
-|--|--|--|--|--|--|--|--|--|--|
+|--|--|--|--|--|--|--|--|
 | |pickFromInputQ_us|match_us|pickFromOutputQ_us| |pickFromInputQ_us|match_us|pickFromOutputQ_us|
 |count|1198|1198|1198|count|1196|1196|1196|
 |mean|174.3945526|1.707853088|81.71908848|mean|162.2206329|0.70409699|49.48692642|
