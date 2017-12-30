@@ -46,12 +46,12 @@ Others
 
 | |young gen=150M| | | |young gen=1400M| | |
 |--|--|--|--|--|--|--|--|
-| |pickFromInputQ_us|match_us|pickFromOutputQ_us| |pickFromInputQ_us|match_us|pickFromOutputQ_us|
+| |inputQ_us|match_us|outputQ_us| |inputQ_us|match_us|outputQ_us|
 |count|1198|1198|1198|count|1196|1196|1196|
-|mean|174.3945526|1.707853088|81.71908848|mean|162.2206329|0.70409699|49.48692642|
-|std|596.3938259|21.04574585|327.6786713|std|985.8017776|3.925718781|218.53436|
+|mean|174.4|1.71|81.72|mean|162.22|0.7|49.49|
+|std|596.39|21.05|327.68|std|985.80|3.92|218.53|
 |min|0.483|0.171|2.172|min|0.834|0.157|1.63|
-|25%|8.24975|0.56025|9.9225|25%|5.08575|0.34575|5.715|
+|25%|8.24975|0.56|9.92|25%|5.08|0.35|5.715|
 |50%|20.031|0.812|17.7755|50%|14.472|0.446|10.4905|
 |75%|69.7145|1.24075|37.4235|75%|33.2265|0.565|24.48425|
 |90%|385.0197|1.445|128.7143|90%|155.6775|0.8265|57.2885|
@@ -59,6 +59,7 @@ Others
 |99%|2861.886|2.23918|1156.13663|99%|3477.3479|2.2233|715.37735|
 |max|9273.4|710.382|6689.444|max|22391.588|129.804|3194.357|
 
+note: 'pickFrom' is removed from header, to make the table easily reading on without horizontal scrollbar.
 
 before change: minor gc every second
 -XX:+UseParNewGC, -XX:+UseConcMarkSweepGC, -Xmx3072M, -Xms3072M
