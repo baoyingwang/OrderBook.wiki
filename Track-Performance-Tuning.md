@@ -31,6 +31,20 @@ Others
 2. the pickFromOutputQ_us dramatically increases on load 500 order per second. It is related with the 1) thread model. Single thread on ER bus to update local cache(OMS) and to send external FIX tool. It can be mitigated by setup a new dedicated thread for sending orders to external FIX tool. 2) during high load, it prints much more logs 3) and memory usage are increasing, because the messages cannot be consumed in time
 3. no much difference between the Disruptor_BusySpinWaitStrategy and Disruptor_BusySpinWaitStrategy. The Disrtuptor document says BusySpinWaitStrategy is for low latency , and BusySpinWaitStrategy is for ultra low latency. We could only use BusySpinWaitStrategy for performance tuning, since they use similar resource(mainly on CPU) 
 
+## from test result of Dec 28, 2017 - many improvements on CPU/IO/Memory
+1. huge memory usage are found on load 500 order/second(because of a bug, it is 4000+).
+2. tried several aspect improvements, and gain much better performance. Good performance on 5000 order/second
+* CPU - save cpu by avoid toString while loging - logger.debug("xyz:{}", obj), rather than logger.debug("xyz:{}", obj.toString())
+* DiskIO - FIX client test level is setup with warn. The tool is on same box with engine. I hope to minimize the impact to engin. The client tool FIX storage is already disabled previously. FIX storage on client is not required for our test, since we are verifying the performance of matching engine.
+* Network IO - slow FIX client consuming caused sending side(engine FIX) blocked. Multi-thread clients are used.
+* Memory - stop saving latency orders to OMS. OMS is not key in this phase. In the future, we will use some persist way for OMS, or split OMS to another separate process(rather inside of engine)
+
+## from test result of Dec 28, 2017 - reduce minor GC by increasing young GC size
+By checking the GC logs, it is too frequent(every second) on minor GC. The young size is too small(150M). We only have little object in old generation.
+Increase young GC side helped the performance data.
+These 2 articles are very helpful to understand GC and some basic tuning:
+http://mp.weixin.qq.com/s/t1Cx1n6irN1RWG8HQyHU2w
+https://engineering.linkedin.com/garbage-collection/garbage-collection-optimization-high-throughput-and-low-latency-java-applications
 
 
 # Note for performance tuning
