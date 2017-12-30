@@ -113,7 +113,7 @@ after change: minor GC per 10 seconds with bigger young generation(1415616K)
 ```
 --BlockingQueue_X_bg5000perSec_20171229_083529_duration600Sec.GC.txt
 
-Question: why/who is generation 1G objects within 10 seconds? Is it normally? TODO: use visualvm to find the related thread(sampler -> memory -> per thread allocation -> delta)
+Question: why/who is generation 1G objects within 10 seconds? Is it normally? TODO: use visualvm to find the related thread(sampler -> memory -> per thread allocation -> delta) - The visualvm told me that it is the "QFJ Message Processor"  which allocated the huge memory. This is the thread which invokes the callback of my own logic.
 
 
 # Dec 28, 2017 - much better throughput after several important changes
