@@ -81,6 +81,8 @@ after change: minor GC per 10 seconds with bigger young generation(1415616K)
 ```
 --BlockingQueue_X_bg5000perSec_20171229_083529_duration600Sec.GC.txt
 
+Question: why/who is generation 1G objects within 10 seconds? Is it normally? TODO: use visualvm to find the related thread(sampler -> memory -> per thread allocation -> delta)
+
 
 # Dec 28, 2017 - much better throughput after several important changes
 1. bug fix on the rate calc on test tool while bigger than 200;  Previously, it was not 500, but 4000 per second.
