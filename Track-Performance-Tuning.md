@@ -46,6 +46,8 @@ These 2 articles are very helpful to understand GC and some basic tuning:
 http://mp.weixin.qq.com/s/t1Cx1n6irN1RWG8HQyHU2w
 https://engineering.linkedin.com/garbage-collection/garbage-collection-optimization-high-throughput-and-low-latency-java-applications
 
+BTW: why/who use 1G bytes in young generation? They are cleaned on every minor gc? Easy to find out by check with jvisualvm sampler.
+
 
 # Note for performance tuning
 * don't  rush to change the code. Profiling and analyze current report firstly. If you have some ideas, note them.
