@@ -91,6 +91,12 @@ java $JVMOptions -jar  ${jarfile} ${arguments} &
 165.190: no vm operation                  [      40          0              0    ]      [     0     0     2     0     0    ]  0
 ```
 
+found a useful article about the application stop time: https://www.lmax.com/blog/staff-blogs/2015/08/05/jvm-guaranteed-safepoints/
+After disable the bias lock(TODO: why? AND why not?), my application stop is about every 1 second. It is consistent with 1000 on GuaranteedSafepointInterval (java -XX:+UnlockDiagnosticVMOptions -XX:+PrintFlagsFinal 2>&1 | grep Safepoint).
+
+TODO: should I disable biased lock?  -XX:-UseBiasedLocking , why and why not?
+TODO: should I increase the GuaranteedSafepointInterval(-XX:+UnlockDiagnosticVMOptions -XX:GuaranteedSafepointTime=300000) ? e.g. to 300000(300 seconds), why and why not? see above link and ready more.
+
 
 
 # Dec 29, 2017 - a little better with bigger young generation size, because of less minor GC
