@@ -58,6 +58,41 @@ BTW: why/who use 1G bytes in young generation? They are cleaned on every minor g
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case. Evaluate and try it.
 
+#Dec 31, 2017 - happy new year - 1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 2) on 50 order/S, the "application stop' is very frequent.
+
+1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 
+Object more detail from jvisualvm output(sampler - memory). It is related FIX message marshalling/un-marshalling. TODO: try to use FIX to convey JSON, to reduce FIX dictionary translations.
+
+
+2) on 50 order/S, the "application stop' is very frequent.
+After adding "-XX:+PrintSafepointStatistics -XX:PrintSafepointStatisticsCount=1", we can see that some are RevokeBias, and others are "no vm operation". I haven't count how many of each.
+```
+arguments="--queue_type ${queue_type} --strategy ${strategy} --symbols USDJPY --queue_size 65536"
+VisualVMOptions="-Dcom.sun.management.jmxremote.port=3333  -Dcom.sun.management.jmxremote.ssl=false  -Dcom.sun.management.jmxremote.authenticate=false"
+GCPrintOptions="-XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps -XX:+PrintGC -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:log/GC.txt"
+JVMOptions="${VisualVMOptions} -XX:+PrintSafepointStatistics -XX:PrintSafepointStatisticsCount=1 -XX:NewRatio=1 -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -Xmx3072M -Xms3072M ${GCPrintOptions}"
+java $JVMOptions -jar  ${jarfile} ${arguments} &
+```
+
+```
+155.250: RevokeBias                       [      40          0              0    ]      [     0     0     0     0     0    ]  0
+         vmop                    [threads: total initially_running wait_to_block]    [time: spin block sync cleanup vmop] page_trap_count
+155.251: RevokeBias                       [      40          0              0    ]      [     0     0     0     0     0    ]  0
+         vmop                    [threads: total initially_running wait_to_block]    [time: spin block sync cleanup vmop] page_trap_count
+156.183: RevokeBias                       [      40          0              0    ]      [     0     0     0     0     0    ]  0
+         vmop                    [threads: total initially_running wait_to_block]    [time: spin block sync cleanup vmop] page_trap_count
+```
+
+```
+158.183: no vm operation                  [      40          1              0    ]      [     1     0     1     0     0    ]  0
+         vmop                    [threads: total initially_running wait_to_block]    [time: spin block sync cleanup vmop] page_trap_count
+161.188: no vm operation                  [      40          0              0    ]      [     0     0     0     0     0    ]  0
+         vmop                    [threads: total initially_running wait_to_block]    [time: spin block sync cleanup vmop] page_trap_count
+165.190: no vm operation                  [      40          0              0    ]      [     0     0     2     0     0    ]  0
+```
+
+
+
 # Dec 29, 2017 - a little better with bigger young generation size, because of less minor GC
 
 |young gen=150M| | | |young gen=1400M| | |
