@@ -56,9 +56,15 @@ BTW: why/who use 1G bytes in young generation? They are cleaned on every minor g
 . the calculation of how long a method use cpu in a period is meaningless. We hope to track the latency of each message processing.
 . the sampling rate(every 50 ms?) is too big.
 . the profiling instrument will cause performance impact. 
-* warm up is helpful in some case. Evaluate and try it.
+* warm up is helpful in some case(why and how? See JVM feature). Evaluate and try it.
 
-#Dec 31, 2017 - happy new year - 1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 2) on 50 order/S, the "application stop' is very frequent.
+# Jan 4, 2018 - compare windows and "linux vm on windows"; warm up with high rate(3000/s and 30 seconds with 60 latency/s)
+test case running.
+note: bias lock is already disabled (-XX:-UseBiasedLocking)
+note: extended safepoint interval to 30 seconds(-XX:+UnlockDiagnosticVMOptions, -XX:GuaranteedSafepointInterval=300000)
+
+
+# Dec 31, 2017 - happy new year - 1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 2) on 50 order/S, the "application stop' is very frequent.
 
 1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 
 Object more detail from jvisualvm output(sampler - memory). It is related FIX message marshalling/un-marshalling. TODO: try to use FIX to convey JSON, to reduce FIX dictionary translations.
