@@ -5,22 +5,29 @@ It is an OrderBook(Matching Engine).
 * It can be easily extended to any instrument
 * It can be easily extended with all interface, e.g. FIX. It already provides a Spring Boot Web/Restful GUI.
 
-# Architecture
-![architecture_20171228.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/architecture_20171228.png)
+# Architecture - v1.1 (ongoing - note:v1.0 release) 
+![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
+
+# Architecture - v1.0 (released) 
+![ME_1.0_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_architecture_20180107.png)
 
 Why not also use Disruptor on the output Q?
 - is it required so fast for the output Q, since order has already executed?
 - guava async event bus is rather easy to use. The code is clean.
 
 
-# Current Performance - Dec 28, 2017
+# Current Performance - v1.0 - Jan 7, 2018
 note: rate per second during test 5000 orders per second
 note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disruptor, which is also supported.
 note: it is tested on my ubuntu(a VM of win7 64bit). 2 cpu are assigned to this vm.
-![BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/BlockingQueue_X_bg5000perSec_20171228_080412_duration600Sec_latency_overall.png)
+![Disruptor_BusySpinWaitStrategy_bg5000perSec_lt60perMin_duration600sec_20180107_102049_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_linux/Disruptor_BusySpinWaitStrategy_bg5000perSec_lt60perMin_duration600sec_20180107_102049_latency_overall.png)
 
-another one with 30 minutes(1800) seconds
-![Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_122106_duration1800Sec_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/images/20171228_test_result/Disruptor_BusySpinWaitStrategy_bg5000perSec_20171228_122106_duration1800Sec_latency_overall.png)
+images - linux vm: https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_linux/
+test result data - linux vm: https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_test.result_20180107.zips_linux.zip
+
+images - win7 : https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_win/
+test result data - win7: 
+https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_test.result_20180107.zips_win.zip
 
 
 # Next
