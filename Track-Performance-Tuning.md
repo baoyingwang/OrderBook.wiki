@@ -58,11 +58,16 @@ BTW: why/who use 1G bytes in young generation? They are cleaned on every minor g
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case(why and how? See JVM feature). Evaluate and try it.
 
+#Jan 7, 2018 - add e2e measurement
+note: disabled server FIX storage for better e2e to void DISKIO on the critical path. It can be added back if you need it, by a simple configuration change(of qfj configuration file). For ultra low-latency app, it is recommended to use OMS(or post trade system) for the possible data loss(and data sync) with client.
+
+ 
+
 # Jan 4, 2018 - compare windows and "linux vm on windows"; warm up with high rate(3000/s and 30 seconds with 60 latency/s)
 test case running.
-note: bias lock is already disabled (-XX:-UseBiasedLocking)
-note: extended safepoint interval to 30 seconds(-XX:+UnlockDiagnosticVMOptions, -XX:GuaranteedSafepointInterval=300000)
-
+note: bias lock is already disabled (-XX:-UseBiasedLocking), because we found many stop app for revoke biased lock 
+note: extended safepoint interval to 300 seconds(-XX:+UnlockDiagnosticVMOptions, -XX:GuaranteedSafepointInterval=300000), to avoid possible app thread stop.(we found them from console)
+note: it supports to run on windows now(git bash is required).
 
 # Dec 31, 2017 - happy new year - 1) on 5000 order/S, session. FIX related threads(session.Send 44M/s and NIO Processor 15+15/S) are generating too many temp objects on young gen. 2) on 50 order/S, the "application stop' is very frequent.
 
