@@ -58,9 +58,9 @@ BTW: why/who use 1G bytes in young generation? They are cleaned on every minor g
 . the profiling instrument will cause performance impact. 
 * warm up is helpful in some case(why and how? See JVM feature). Evaluate and try it.
 
-#Jan 7, 2018 - add e2e measurement
+# Jan 7, 2018 - add e2e measurement
 note: disabled server FIX storage for better e2e to void DISKIO on the critical path. It can be added back if you need it, by a simple configuration change(of qfj configuration file). For ultra low-latency app, it is recommended to use OMS(or post trade system) for the possible data loss(and data sync) with client.
-
+note: the internal snapshot request rate is extended from 1 second to 3600seconds while performance test. Such rate will be upgraded to around 15 minutes when MarketDataService is used. During web GUI, rate 1 second is still required, before MDS is ready.
  
 
 # Jan 4, 2018 - compare windows and "linux vm on windows"; warm up with high rate(3000/s and 30 seconds with 60 latency/s)
