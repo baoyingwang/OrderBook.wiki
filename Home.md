@@ -17,16 +17,16 @@ Why not also use Disruptor on the output Q?
 
 
 # Current Performance - v1.0 - Jan 7, 2018
-note: rate per second during test 5000 orders per second
-note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disruptor, which is also supported.
-note: it is tested on my ubuntu(a VM of win7 64bit). 2 cpu are assigned to this vm.
+* note: rate per second during test 5000 orders per second
+* note: java ArrayBlockingQueue is used as input Q. Another option is LMAX Disruptor, which is also supported.
+* note: it is tested on my ubuntu(a VM of win7 64bit). 2 cpu are assigned to this vm.
 ![Disruptor_BusySpinWaitStrategy_bg5000perSec_lt60perMin_duration600sec_20180107_102049_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_linux/Disruptor_BusySpinWaitStrategy_bg5000perSec_lt60perMin_duration600sec_20180107_102049_latency_overall.png)
 
-images - linux vm: https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_linux/
-test result data - linux vm: https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_test.result_20180107.zips_linux.zip
+* images - linux vm (rate 50/500/1000/3000/5000 with BlockingQ or Disruptor as inputQ): https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_linux/
+* test result data - linux vm: https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_test.result_20180107.zips_linux.zip
 
-images - win7 : https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_win/
-test result data - win7: 
+* images - win7 : https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/images_ME_1.0_test.result_20180107.zips_win/
+* test result data - win7: 
 https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_test.result_20180107.zips_win.zip
 
 
