@@ -1,9 +1,14 @@
 # Introduction
 It is an OrderBook(Matching Engine). 
 * It support LIMIT and MARKET order.
-* The thread model and data structure definition is clear
-* It can be easily extended to any instrument
-* It can be easily extended with all interface, e.g. FIX. It already provides a Spring Boot Web/Restful GUI.
+* Generate execution reports and market data
+* Support Web interface and FIX interface
+* the highlight is performance 
+v1 performance - 5000 order/second
+a) match:2.5us 95%
+b) e2e: 20ms 95%  
+
+
 
 # Architecture - v1.1 (ongoing - note:v1.0 is released) 
 ![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
