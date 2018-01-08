@@ -9,8 +9,27 @@ a) match:2.5us 95%
 b) e2e: 20ms 95%  
 
 
+# Architecture - v2.0 - all bytes (on plan) 
 
-# Architecture - v1.1 (ongoing - note:v1.0 is released) 
+- receive order bytes from sockets (use NIO - netty with poll/select/etc)
+- direct memory(off-heap) is used for orders(fixed size on each field + version for easy upgrade)
+- order book will link to the direct memory with index
+- update direct memory for order status change, e.g. filled, etc
+- clean the order after order completed(filled/rejected/...)
+
+Pro
+1. almost no GC, since off-heap memory operation
+2. save the time for thread context switch - single thread(or 2 threads) to process the orders. 
+3. minimize message marshal(to bytes)/unmarshal(to object). 
+
+Cos
+1. hard code since all bytes operation. It can be mitigated to wrap the byte operation in a single class
+2. NIO code is more difficult. It can be mitigated to use netty library
+3. Hard to support FIX. We have to introduce our own protocol to define.
+
+
+
+# Architecture - v1.1 - reduce layers(ongoing - note:v1.0 is released) 
 ![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
 
 # Architecture - v1.0 (released) 
