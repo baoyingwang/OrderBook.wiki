@@ -22,7 +22,6 @@ note: jmeter is NOT used anymore, because web interface is too slow to send trad
 * Network IO - slow FIX client consuming caused sending side(engine FIX) blocked. Multi-thread clients are used.
 * Memory - stop saving latency orders to OMS. OMS is not key in this phase. In the future, we will use some persist way for OMS, or split OMS to another separate process(rather inside of engine)
 
-## from test result of Dec 28, 2017 - reduce minor GC by increasing young GC size
 4. By checking the GC logs, it is too frequent(every second) on minor GC. The young size is too small(150M). We only have little object in old generation.
 Increase young GC side helped the performance data.
 These 2 articles are very helpful to understand GC and some basic tuning:
