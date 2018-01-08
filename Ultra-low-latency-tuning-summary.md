@@ -75,6 +75,9 @@ Less transforming , eg all bytes
 ## sys monitor 
 
 * linux vmstat
+vmstat -5 -t
+-5 : interval 5 seconds
+-t : print time 
 * windows - performance monitor (define your own collector, and write to csv file)
 
 ## jvm monitor
