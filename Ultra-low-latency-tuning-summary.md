@@ -1,6 +1,9 @@
 
 https://github.com/baoyingwang/OrderBook/wiki/Ultra-low-latency-tuning-summary
 
+wiz is the latest update.
+
+
 # before tuning, setup below
 
 ## Print GC
@@ -18,9 +21,9 @@ Less transforming , eg all bytes
 
 ## Understand the physical and your app
 
-* how many cpu and hz?
-* how many memory?
-* HDD?
+* how many cpu and hz? How cpu works? L1/L2/L3 cache.
+* how many memory? how memory works? how it communicate with Cput(and L1/2/3）
+* HDD? how IO is related with memory and cpu?
 * your application thread model, and the layers of critical path
 * how many calculation/memory will be used in your app. Convert to max possible performance considering cpu and memory limit.
 
@@ -56,7 +59,7 @@ Less transforming , eg all bytes
 # tools at hand
 
 
-## new thoughts
+## thoughts
 
 It has been very different with years ago. Everything is easy(for starting at least).
 
@@ -73,6 +76,8 @@ But some aspects are still difficult, especially those some libraries for busine
 
 - But it is still NOT well documented on the start guide. I am writing a wiki to make it easier.
 
+
+Find the good tools/libraries to free yourself.
 
 
 ##  setup application
@@ -111,11 +116,6 @@ Eclipse is not very good for Gradle
 * btrace 
 instead of injecting lines to source code, btrade is recommended.
 pls use Sampled for fast method to reduce burden to application, see http://btraceio.github.io/btrace/2015/02/sampled-profiling/
-
-
-
-
-
 
 ##  graph
 * C3 for web graph
