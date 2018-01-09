@@ -23,7 +23,7 @@ Less transforming , eg all bytes
 
 * how many cpu and hz? How cpu works? L1/L2/L3 cache.
 * how many memory? how memory works? how it communicate with Cput(and L1/2/3）
-* HDD? how IO is related with memory and cpu?
+* how IO is related with memory and cpu? why SSD is much faster than HDD?
 * your application thread model, and the layers of critical path
 * how many calculation/memory will be used in your app. Convert to max possible performance considering cpu and memory limit.
 
@@ -32,7 +32,7 @@ Less transforming , eg all bytes
 ## Disk IO
 
 - Avoid any disk IO on critical path
-- Use HDD
+- Use SSD
 - Log level info
 - Log buffer size increasing . It will reduce kernel / user switch.
 - avoid string concat while debugging 
