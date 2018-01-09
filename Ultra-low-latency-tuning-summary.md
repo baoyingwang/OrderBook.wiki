@@ -55,15 +55,67 @@ Less transforming , eg all bytes
 
 # tools at hand
 
+
+## new thoughts
+
+It has been very different with years ago. Everything is easy(for starting at least).
+
+- easy to setup/run an application now, because of new libraries, including Spring Boot(both standalong app and web app)
+
+- easy to setup a dev project from scratch with Intellij + Gradle + Maven repo, and integrate with populate libraries, e.g. spring boots, etc
+
+- easy to write java scripts, e.g. Angular framework, C3 chart, etc.
+
+
+But some aspects are still difficult, especially those some libraries for business, e.g. QFJ.
+
+- QFJ has been upgraded/pushed to maven repo. Good.
+
+- But it is still NOT well documented on the start guide. I am writing a wiki to make it easier.
+
+
+
+##  setup application
+* Spring boot
+
+* Angular for browser side
+
+* QuickFixJ for FIX interface(both client and server)
+
+
+## dev env
+
+* Gradle - save much time to avoid copy libs, or setup projects
+
+Gradle Fat jar - same time to setup runtime classpath
+
+* Intellij
+
+Good IDE with Gradle.
+
+Suppoty Python highlight(and python project)
+
+Support bash highlight
+
+Eclipse is not very good for Gradle
+
+
 ## performance
 
 * Disruptor
 * ChronicleQ
 * Netty
 
-##  setup application
-* Spring boot
-* Angular for browser side
+## profiling
+
+* btrace 
+instead of injecting lines to source code, btrade is recommended.
+pls use Sampled for fast method to reduce burden to application, see http://btraceio.github.io/btrace/2015/02/sampled-profiling/
+
+
+
+
+
 
 ##  graph
 * C3 for web graph
@@ -75,9 +127,6 @@ Less transforming , eg all bytes
 ## sys monitor 
 
 * linux vmstat
-vmstat -5 -t
--5 : interval 5 seconds
--t : print time 
 * windows - performance monitor (define your own collector, and write to csv file)
 
 ## jvm monitor
@@ -86,6 +135,7 @@ vmstat -5 -t
 ## jvm analyze
 * MAT for heap analyze
 * jvisualvm for cpu usage, memory allocation of each thread, etc
+
 
 
 
