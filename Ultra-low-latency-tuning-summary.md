@@ -130,7 +130,7 @@ pls use Sampled for fast method to reduce burden to application, see http://btra
 * windows - performance monitor (define your own collector, and write to csv file)
 
 ## jvm monitor
-* collect the status by Java JMX MBean - refer baoying.orderbook.app.SysPerfDataCollectionEngine
+* collect the status by Java JMX MBean - refer baoying.orderbook.app.JVMDataCollectionEngine
 
 ## jvm analyze
 * MAT for heap analyze
