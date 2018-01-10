@@ -1,8 +1,6 @@
 
 https://github.com/baoyingwang/OrderBook/wiki/Ultra-low-latency-tuning-summary
-
 wiz is the latest update.
-
 
 # before tuning, setup below
 
@@ -56,60 +54,50 @@ Less transforming , eg all bytes
 
 * Application stop because of safepoint
 
+## java program
+* mutable is preferred on critical path, to avoid more temp objects
+* avoid log.debug("{}", obj.toString());  log.debug("{}", obj). You should save toString().
+
+
 # tools at hand
 
-
 ## thoughts
-
 It has been very different with years ago. Everything is easy(for starting at least).
-
 - easy to setup/run an application now, because of new libraries, including Spring Boot(both standalong app and web app)
-
 - easy to setup a dev project from scratch with Intellij + Gradle + Maven repo, and integrate with populate libraries, e.g. spring boots, etc
-
 - easy to write java scripts, e.g. Angular framework, C3 chart, etc.
 
-
-But some aspects are still difficult, especially those some libraries for business, e.g. QFJ.
-
+But some aspects are still difficult, especially those some libraries for business, e.g. QFJ. 
 - QFJ has been upgraded/pushed to maven repo. Good.
-
 - But it is still NOT well documented on the start guide. I am writing a wiki to make it easier.
-
 
 Find the good tools/libraries to free yourself.
 
-
 ##  setup application
 * Spring boot
-
 * Angular for browser side
-
 * QuickFixJ for FIX interface(both client and server)
 
-
 ## dev env
-
 * Gradle - save much time to avoid copy libs, or setup projects
-
 Gradle Fat jar - same time to setup runtime classpath
-
-* Intellij
-
+* Intellij 
 Good IDE with Gradle.
-
 Suppoty Python highlight(and python project)
-
 Support bash highlight
-
 Eclipse is not very good for Gradle
-
 
 ## performance
 
 * Disruptor
+Good at busy cpu spin. For the sleep strategy, similar with jdk BlockingQ( then not required to introduce the complexity).
 * ChronicleQ
+Use file. Good for bytes. But for same jvm, bytes marshal/unmarshal are also big burden. Good for cross jvm sharing.
+It has a util LongPause. It will adapt (based on input) the wait intervals. Downgrade sleep/park time from nano ,to us, to ms,..
 * Netty
+NIO framework.
+* guava event bus ( sync / async mode). Not good for ultra latency(us level). But it greatly simply our code.
+In memory.
 
 ## profiling
 
@@ -130,14 +118,8 @@ pls use Sampled for fast method to reduce burden to application, see http://btra
 * windows - performance monitor (define your own collector, and write to csv file)
 
 ## jvm monitor
-* collect the status by Java JMX MBean - refer baoying.orderbook.app.JVMDataCollectionEngine
+* collect the status by Java JMX MBean - refer baoying.orderbook.app.SysPerfDataCollectionEngine
 
 ## jvm analyze
 * MAT for heap analyze
 * jvisualvm for cpu usage, memory allocation of each thread, etc
-
-
-
-
-
-
