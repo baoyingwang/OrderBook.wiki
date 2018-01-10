@@ -33,6 +33,10 @@ Cos
 - send ER to client directly after matching(previously go to outputQ -> pick and send)
 - process incoming ER directly (previously, go to inputQ -> pick and match)
 
+This is a wrong direction to reduce the Q inside. Because
+1.the goal should be reduce e2e. The e2e is about 1~4 ms. But the Q will only cause a few us(20~50). We should focus on the main part of the time cost.
+2. 
+
 ![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
 
 # Architecture - v1.0 (released) 
