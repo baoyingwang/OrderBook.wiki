@@ -30,6 +30,9 @@ Cos
 
 
 # Architecture - v1.1 - reduce layers(ongoing - note:v1.0 is released) 
+- send ER to client directly after matching(previously go to outputQ -> pick and send)
+- process incoming ER directly (previously, go to inputQ -> pick and match)
+
 ![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
 
 # Architecture - v1.0 (released) 
