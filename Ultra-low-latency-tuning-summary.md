@@ -1,13 +1,12 @@
 
 https://github.com/baoyingwang/OrderBook/wiki/Ultra-low-latency-tuning-summary
 wiz is the latest update.
-
 # Basic idea
-1.Build app
-2.Build profiling script
-3.Analyze profiling result
-4.Refactor your app; and upgrade profiling scripts(if required); and re-profiling
-5.Got to #3
+* Build app
+* Build profiling script
+* Analyze profiling result
+* Refactor your app; and upgrade profiling scripts(if required); and re-profiling
+* Got to #3
 
 # before tuning, setup below
 
