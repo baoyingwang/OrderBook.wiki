@@ -23,4 +23,13 @@ Next, I hope to improve the e2e(end to end) performance, since that is the speed
 
 # Progress
 
+## 20180116 - first drop of v1.1 - replace FIX with VertX TCP(replace inputQ with VertX even loop); New ER is skipped on match.
+
+note: FIX interface is also supported.
+note: the test tool will note send next order, until receive the match ER. This will help for performance data, since it will avoid stuffing all data to TCP buffers.
+
+
+
+
+
 
