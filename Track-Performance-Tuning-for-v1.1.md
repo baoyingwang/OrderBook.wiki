@@ -27,7 +27,9 @@ Next, I hope to improve the e2e(end to end) performance, since that is the speed
 ## Why vert.x is used for the TCP?
 1. it is simple. The document is also clean http://vertx.io/docs/vertx-core/java/
 2. the performance is good. It is about 51 us with 1024 bytes + delimiter. See : https://github.com/baoyingwang/LibrariesEvaluation/wiki/TCP-Latency-of-Netty-and-Vert.x-TCP
+Comparing the current 1000+ us latency, 51 us is good enough currently.
 3. to make dev quick, I re-use FIX format. Because the performance of FIX message marshal/unmarshal is also ok. Marshal(obj->string): 1.6us, unmarshal(string->obj):2.3us. See : https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-performance
+Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
 
 
