@@ -18,6 +18,7 @@ We have got a benchmark in v1.0 on FIX interface.
 
 * See https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.0 for the detail data.
 * See https://github.com/baoyingwang/OrderBook/wiki/ for the architecture diagram.
+* the above number is FIX PersistMessages=N. Max 4000 order per second for FIX with PersistMessages=Y. It can reach 5000 and higher(how high?) with PersistMessages=N. PersistMessages=Y means it will save the outgoing message to session file before sending out.
 
 Next, I hope to improve the e2e(end to end) performance, since that is the speed the client can feel.
 
