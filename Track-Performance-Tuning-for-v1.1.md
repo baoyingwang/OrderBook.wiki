@@ -35,9 +35,9 @@ Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
 ## 20180116 - first drop of v1.1 - replace FIX with VertX TCP(replace inputQ with VertX even loop); New ER is skipped on match.
 
-note: FIX interface is still supported, and the testtool for FIX is upgraded with round pattern(not sending next order until recving previous ER), too.
-note: the test tool will note send next order, until receive the match ER. This will help for performance data, since it will avoid stuffing all data to TCP buffers.
-note: Please make sure the testtool is fast enough to consume the received message from matching engine. Otherwise, all data will be Queued in TCP buffer.
+* note: FIX interface is still supported, and the testtool for FIX is upgraded with round pattern(not sending next order until recving previous ER), too.
+* note: the test tool will note send next order, until receive the match ER. This will help for performance data, since it will avoid stuffing all data to TCP buffers.
+* note: Please make sure the testtool is fast enough to consume the received message from matching engine. Otherwise, all data will be Queued in TCP buffer.
 
 
 
