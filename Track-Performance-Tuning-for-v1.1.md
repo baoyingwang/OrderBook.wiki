@@ -35,32 +35,30 @@ Comparing the current 1000+ us latency, 51 us is good enough currently.
 3. to make dev quick, I re-use FIX format. Because the performance of FIX message marshal/unmarshal is also ok. Marshal(obj->string): 1.6us, unmarshal(string->obj):2.3us. See : https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-performance
 Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
-## 20180118 - max throughput vertx TCP performance is about 45k(both matching engine and test tools on same laptop)
-- 40k is ok
-- 50k also looks good. But you should NOT run any other programs who occupy too many cpu.
+## 20180118 - max throughput vertx TCP performance is about 60k(both matching engine and test tools on same laptop)
 - env : win7 64bit / java 8 / intel i7 6600 2.6GHz
-
 The bottleneck is cpu. My CPU is almost 100% 
-- engine : 50~60%
+- engine : 60+%
 - background clients java bid side(25k/sec)  : 20%
 - background clients java offer side(25k/sec): 20%
 
 round latency (us:10^-6, client ---order--> matching engine ---ER--->client)
 
-|us|TCP_bg1000pS|TCP_bg5000pS|TCP_bg10000pS|TCP_bg20000pS|TCP_bg30000pS|TCP_bg40000pS|TCP_bg50000pS|
-|--|--|--|--|--|--|--|--|
-|count|571|572|570|571|571|570|570|
-|mean|1779|789|713|702|890|1818|4544|
-|std|5978|1709|931|494|855|1271|7047|
-|min|355|336|348|387|379|541|499|
-|25%|604|516|479|502|567|1013|1137|
-|50%|725|588|551|587|709|1393|1819|
-|75%|1010|706|674|731|911|2186|4690|
-|90%|1729|931|902|989|1288|3397|10482|
-|95%|3826|1155|1237|1242|1810|4242|17975|
-|99%|27382|3356|3368|2430|4127|6911|41278|
-|max|105048|31054|14036|7772|14227|9575|46847|
+|us|TCP_bg50pS|TCP_bg500pS|TCP_bg1000pS|TCP_bg5000pS|TCP_bg10000pS|TCP_bg20000pS|TCP_bg40000pS|TCP_bg50000pS|TCP_bg60000pS|
+|--|--|--|--|--|--|--|--|--|--|
+|count|570|570|570|571|570|570|570|570|571|
+|mean|3042|2361|1953|2008|1468|1693|1211|1832|1570|
+|std|3599|1695|1177|1117|942|1213|518|783|951|
+|min|339|430|516|470|358|539|515|580|523|
+|25%|2254|1519|1347|1501|796|1108|941|1350|1193|
+|50%|2654|2002|1762|1829|1390|1389|1122|1643|1401|
+|75%|3116|2740|2259|2278|1799|1779|1349|2160|1715|
+|90%|4011|3837|2788|2916|2345|2673|1632|2665|2193|
+|95%|4938|4698|3365|3508|2956|3435|1808|3169|2487|
+|99%|10329|7827|6242|5940|4642|6823|2883|4248|3728|
+|max|65555|19344|15374|15873|10744|14240|8288|10337|15600|
 
+![TCP_bg60000pS_lt60pM_600sec_20180118_234942_latency_overall.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/images/TCP_bg60000pS_lt60pM_600sec_20180118_234942_latency_overall.png)
 
 ## 20180116 - first drop of v1.1 - replace FIX with VertX TCP(replace inputQ with VertX even loop); New ER is skipped on match.
 
