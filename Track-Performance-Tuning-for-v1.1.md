@@ -31,7 +31,12 @@ Comparing the current 1000+ us latency, 51 us is good enough currently.
 3. to make dev quick, I re-use FIX format. Because the performance of FIX message marshal/unmarshal is also ok. Marshal(obj->string): 1.6us, unmarshal(string->obj):2.3us. See : https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-performance
 Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
+## 20180118 - max vertx TCP performance 51k(both matching engine and test tools on same laptop)
 
+The bottleneck is cpu. My CPU is almost 100% 
+- engine : 30 ~ 40
+- background clients java bid side(25k/sec)  : 20+
+- background clients java offer side(25k/sec): 20+
 
 ## 20180116 - first drop of v1.1 - replace FIX with VertX TCP(replace inputQ with VertX even loop); New ER is skipped on match.
 
