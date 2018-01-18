@@ -34,6 +34,7 @@ Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 ## 20180118 - max throughput vertx TCP performance is about 45k(both matching engine and test tools on same laptop)
 - 40k is ok
 - 50k also looks good. But you should NOT run any other programs who occupy too many cpu.
+- env : win7 64bit / java 8 / intel i7 6600 2.6GHz
 
 The bottleneck is cpu. My CPU is almost 100% 
 - engine : 50~60%
