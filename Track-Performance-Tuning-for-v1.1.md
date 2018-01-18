@@ -42,6 +42,7 @@ The bottleneck is cpu. My CPU is almost 100%
 - background clients java offer side(25k/sec): 20%
 
 round latency (us:10^-6, client ---order--> matching engine ---ER--->client)
+
 ||TCP_bg1000pS|TCP_bg20000pS|TCP_bg40000pS|TCP_bg50000pS|TCP_bg5000pS|TCP_bg50pS|
 |--|--|--|--|--|--|--|
 |count|571.0|571.0|571.0|571.0|570.0|571.0|
