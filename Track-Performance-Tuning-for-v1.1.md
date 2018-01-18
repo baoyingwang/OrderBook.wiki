@@ -32,7 +32,8 @@ Comparing the current 1000+ us latency, 51 us is good enough currently.
 Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
 ## 20180118 - max vertx TCP performance is about 45k(both matching engine and test tools on same laptop)
-OK for 40k, but bad on 50k.
+- 40k is ok
+- 50k also looks good. But you should NOT run any other programs who occupy too many cpu.
 
 The bottleneck is cpu. My CPU is almost 100% 
 - engine : 30 ~ 40
