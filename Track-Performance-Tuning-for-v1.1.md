@@ -22,6 +22,10 @@ We have got a benchmark in v1.0 on FIX interface.
 
 Next, I hope to improve the e2e(end to end) performance, since that is the speed the client can feel.
 
+# Architecture
+
+![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180118.png)
+
 # Progress
 
 ## Why vert.x is used for the TCP?
