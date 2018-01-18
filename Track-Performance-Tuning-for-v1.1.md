@@ -47,7 +47,7 @@ The bottleneck is cpu. My CPU is almost 100%
 
 round latency (us:10^-6, client ---order--> matching engine ---ER--->client)
 
-||TCP_bg1000pS|TCP_bg5000pS|TCP_bg10000pS|TCP_bg20000pS|TCP_bg30000pS|TCP_bg40000pS|TCP_bg50000pS|
+|us|TCP_bg1000pS|TCP_bg5000pS|TCP_bg10000pS|TCP_bg20000pS|TCP_bg30000pS|TCP_bg40000pS|TCP_bg50000pS|
 |--|--|--|--|--|--|--|--|
 |count|571|572|570|571|571|570|570|
 |mean|1779|789|713|702|890|1818|4544|
