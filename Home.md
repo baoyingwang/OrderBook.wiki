@@ -34,8 +34,7 @@ see : https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for
 It is a wrong direction to reduce the Q inside. Because
 1.the goal should be reduce e2e. The e2e is about 1~4 ms. But the Q will only cause a few us(20~50). We should focus on the main part of the time cost.
 
-Below diagram id out-of-date.
-![ME_1.1_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180107.png)
+![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180118.png)
 
 # Architecture - v1.0 (released) 
 ![ME_1.0_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_architecture_20180107.png)
