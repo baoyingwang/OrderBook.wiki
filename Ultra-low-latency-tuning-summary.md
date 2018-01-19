@@ -63,7 +63,44 @@ Less transforming , eg all bytes
 ## java program
 * mutable is preferred on critical path, to avoid more temp objects
 * avoid log.debug("{}", obj.toString());  log.debug("{}", obj). You should save toString().
+* put less data to your executor, to use less old generation
+e.g. below code lines, #1 handleER is better, since it will only pass short string(128) to executor, but #2 handleER will pass the whole fixER(1k?) message to executor. If the executor is slow for some reason, old generation increase much faster for #2.
+```
+    int bufferSize = 16*1024*1024;
+    BufferedOutputStream output = TestToolUtil.setupOutputLatencyFile(_latencyDataFile, bufferSize);
+    #1 
+    void handleER(String fixER, long recvTimeNano){
 
+        if(fixER.indexOf("\u000156="+MatchingEngineApp.LATENCY_ENTITY_PREFIX) > 0){
+
+            _latencyWritingExecutor.submit(()->{
+                try {
+                    output.write(latencyRecord.getBytes());
+                }catch (Exception e){
+                    log.error("fail to write", e);
+                }
+            });
+        }
+    }
+	
+    #2	
+    void handleER(String fixER, long recvTimeNano){
+
+        if(fixER.indexOf("\u000156="+MatchingEngineApp.LATENCY_ENTITY_PREFIX) > 0){
+
+            String latencyRecord= TestToolUtil.getLantecyRecord(fixER,recvTimeNano);
+
+            _latencyWritingExecutor.submit(()->{
+                try {
+				    String latencyRecord= TestToolUtil.getLantecyRecord(fixER,recvTimeNano);
+                    output.write(latencyRecord.getBytes());
+                }catch (Exception e){
+                    log.error("fail to write", e);
+                }
+            });
+        }
+    }	
+```
 
 # tools at hand
 
@@ -129,3 +166,5 @@ pls use Sampled for fast method to reduce burden to application, see http://btra
 ## jvm analyze
 * MAT for heap analyze
 * jvisualvm for cpu usage, memory allocation of each thread, etc
+
+# Code le
