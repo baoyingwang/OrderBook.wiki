@@ -2,19 +2,20 @@
 
 We have got a benchmark in v1.0 on FIX interface.
 
-|v1.0 - Disruptor BusySpin/5000 per second|e2e_match_ms|
-|--|--|
-|count|570|
-|mean|2.622309851|
-|std|2.577818449|
-|min|0.833247|
-|25%|1.65272725|
-|50%|2.2278865|
-|75%|2.816447|
-|90%|3.6382798|
-|95%|4.56912775|
-|99%|12.11048814|
-|max|35.210053|
+|e2e|v1.0(ms)DisruptorBusySpin/5000 ord/Sec | |v1.1(us) TCP_bg0.0_lt5000.1(20180120)|v1.1(us) TCP_bg0.0_lt20000.1(20180120)|
+|--|--|--|--|
+|count|570|38135|37656|
+|mean|2.622309851|99.57961463|144.5254868|
+|std|2.577818449|36.67257949|55.64656159|
+|min|0.833247|59.074|64.908|
+|25%|1.65272725|86.788|122.16|
+|50%|2.2278865|90.434|140.392|
+|75%|2.816447|110.855|159.719|
+|90%|3.6382798|125.806|179.775|
+|95%|4.56912775|140.028|192.903|
+|99%|12.11048814|206.76|235.3668|
+|max|35.210053|1844.427|5050.115|
+
 
 * See https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.0 for the detail data.
 * See https://github.com/baoyingwang/OrderBook/wiki/ for the architecture diagram.
