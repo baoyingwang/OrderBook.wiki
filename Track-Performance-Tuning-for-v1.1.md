@@ -2,19 +2,25 @@
 
 We have got a benchmark in v1.0 on FIX interface.
 
-|e2e|v1.0(ms)DisruptorBusySpin/5000 ord/Sec |v1.1(us) TCP_bg0.0_lt5000.1(20180120)|v1.1(us) TCP_bg0.0_lt20000.1(20180120)|
+|e2e(us)|v1.0 FIX DisruptorBusySpin/5000 ord/Sec |v1.1 TCP_bg0.0_lt5000.1(20180120)|v1.1 TCP_bg0.0_lt20000.1(20180120)|
 |--|--|--|--|
 |count|570|38135|37656|
-|mean|2.622309851|99.57961463|144.5254868|
-|std|2.577818449|36.67257949|55.64656159|
-|min|0.833247|59.074|64.908|
-|25%|1.65272725|86.788|122.16|
-|50%|2.2278865|90.434|140.392|
-|75%|2.816447|110.855|159.719|
-|90%|3.6382798|125.806|179.775|
-|95%|4.56912775|140.028|192.903|
-|99%|12.11048814|206.76|235.3668|
-|max|35.210053|1844.427|5050.115|
+|mean|2622.309851|99.57961463|144.5254868|
+|std|2577.818449|36.67257949|55.64656159|
+|min|833.247|59.074|64.908|
+|25%|1652.72725|86.788|122.16|
+|50%|2227.8865|90.434|140.392|
+|75%|2816.447|110.855|159.719|
+|90%|3638.2798|125.806|179.775|
+|95%|4569.12775|140.028|192.903|
+|99%|12110.48814|206.76|235.3668|
+|max|35210.053|1844.427|5050.115|
+
+note: huge improvement, because v1.1 use TCP directly without the cost of FIX storage IO. v1.1 TCP continue to use FIX format/directionary and also translated to/from qfj message.
+note: v1.0 use ms previously, because it is slow. us is used in v1.1 since TCP is used directly.
+note: v1.0DisruptorBusySpin/5000 ord/Sec - background order: 5000 order per second with 10 sockets. 1 latency sender with 1 order per second.
+note: TCP_bg0.0_lt5000.1 means no bg(background) order. The latency order was sending with 5000/second with single client/socket.
+
 
 
 * See https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.0 for the detail data.
