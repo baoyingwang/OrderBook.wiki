@@ -40,9 +40,9 @@ Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 1. single background java process for both bid and offer
 2. support adjust client number(sockets number) for each test case. e.g. bg1000.1 means 10 order per second with 1 client/socket. Similar  for lt20000.30 - 20,000 order per second with 30 clients/sockets.
 
-Here is the test result
+Here is the latency of end to end (us:10^-6, client ---order--> matching engine ---ER--->client)
 
-|us/TCP/sort by 90/95/99|bg0.0_lt5000.1|bg0.0_lt5000.10|bg0.0_lt20000.10|bg0.0_lt5000.30|bg0.0_lt20000.30|bg0.0_lt20000.1|bg5000.500_lt1.1|bg5000.100_lt1.1|bg5000.10_lt1.1|bg50000.100_lt1.1|bg0.0_lt50.10|bg1000.10_lt1.1|bg0.0_lt50.1|bg50000.10_lt1.1|bg50000.500_lt1.1|bg1000.500_lt1.1|bg0.0_lt50.30|bg1000.100_lt1.1|bg500.100_lt1.1|bg500.500_lt1.1|bg50.100_lt1.1|bg500.10_lt1.1|bg50.500_lt1.1|bg50.10_lt1.1|
+|us/TCP/sorted by 90/95/99|bg0.0_lt5000.1|bg0.0_lt5000.10|bg0.0_lt20000.10|bg0.0_lt5000.30|bg0.0_lt20000.30|bg0.0_lt20000.1|bg5000.500_lt1.1|bg5000.100_lt1.1|bg5000.10_lt1.1|bg50000.100_lt1.1|bg0.0_lt50.10|bg1000.10_lt1.1|bg0.0_lt50.1|bg50000.10_lt1.1|bg50000.500_lt1.1|bg1000.500_lt1.1|bg0.0_lt50.30|bg1000.100_lt1.1|bg500.100_lt1.1|bg500.500_lt1.1|bg50.100_lt1.1|bg500.10_lt1.1|bg50.500_lt1.1|bg50.10_lt1.1|
 |--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
 |count|38135|38134|37656|38134|37656|37656|450|450|450|450|22500|450|22500|450|450|450|22500|450|450|450|450|450|450|450|
 |mean|99.57961463|100.7821507|130.592519|163.9468011|139.3938456|144.5254868|376.6583978|396.0750511|510.74952|738.9769289|744.915939|813.7304467|755.6759878|801.8775489|825.3143378|864.3697689|798.7529131|920.48294|1356.324953|1326.381078|1546.853378|1351.5893|1545.298416|1625.965836|
@@ -56,16 +56,22 @@ Here is the test result
 |99%|206.76|219.523|246.87145|961.47588|302.664|235.3668|911.68304|1274.65715|1545.02759|1516.34755|1154.5|3005.22453|1220.14164|2096.66705|1800.59268|2051.26782|1858.3324|3064.62351|3059.80615|2745.51369|3069.97988|3644.40425|2978.1598|4765.00848|
 |max|1844.427|5219.315|5294.798|187851.209|10841.574|5050.115|5424.616|4759.849|5133.985|7624.583|31485.453|10253.02|46709.822|2512.476|4662.121|10133.048|54774.179|14825.8|15376.431|4156.344|9556.163|14304.707|16009.473|17064.421|
 
+note: still on same laptop(loopback network) - win7 64bit.
+note: from above it can handle 50k order per second. 
+note: the best e2e is on bg0.0_lt5000.1/bg0.0_lt5000.10/bg0.0_lt20000.10. It is about 206.76/219.523/246.87145 us on 99%. Looks like the behavior of assigning timestamp does NOT impact(or just minor) on performance. why? In these cases, background java process is DOWN. That means only matching engine and latency sender are sharing the same laptop. Any other reason?
+
+TODO: deploy the background sender and latency sender to another box in same intranet and try again. That will be slower than above, because the real NIC processing(above is loopback)
 
 ## 20180118 - max throughput vertx TCP performance is about 60k(both matching engine and test tools on same laptop)
 - env : win7 64bit / java 8 / intel i7 6600 2.6GHz
 - 4 java processes - matching engine, background bid(10 sockets), background offer(10 sockets), latency(1 per second)
 - note: only deals from latency process will be recorded with the timestamps for profiling.
+- note: hard to reach 60k anymore during later test. But 50k can be promised.
 
 The bottleneck is cpu. My CPU is almost 100% 
 - engine : 60+%
-- background clients java bid side(25k/sec)  : 20%
-- background clients java offer side(25k/sec): 20%
+- background clients java bid side(30k/sec)  : 20%
+- background clients java offer side(30k/sec): 20%
 
 round latency (us:10^-6, client ---order--> matching engine ---ER--->client)
 
