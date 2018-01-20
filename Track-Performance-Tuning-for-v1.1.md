@@ -66,7 +66,7 @@ TODO: deploy the background sender and latency sender to another box in same int
 - env : win7 64bit / java 8 / intel i7 6600 2.6GHz
 - 4 java processes - matching engine, background bid(10 sockets), background offer(10 sockets), latency(1 per second)
 - note: only deals from latency process will be recorded with the timestamps for profiling.
-- note: hard to reach 60k anymore during later test. But 50k can be promised.
+- note: hard to reach 60k on other setup(ok for bg 60k with 10 sockets/clients + 1 latency sernder with 1 clients (1 ord/s). But 50k can be promised for most setup.
 
 The bottleneck is cpu. My CPU is almost 100% 
 - engine : 60+%
