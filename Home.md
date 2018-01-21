@@ -11,10 +11,17 @@ v1 performance - 5000 order/second(bg50000.10_lt1.1 via FIX - persist OFF)
 a) match:2.5us 95%
 b) e2e: 20ms 95%  
 
+# Critical Aspects
+
+## performance
+
+## non-functional requirements - HA(single point failure), Error Handling, 
+
+## functional requirements - OMS(order management service), MDS(market data service), and Credit Check Service, etc
 
 # Architecture - v2.0 - all bytes (on plan) 
 
-- receive order bytes from sockets (use NIO - netty with poll/select/etc)
+- receive order bytes from sockets (use NIO - netty with poll/select/etc, or maybe vertx since it depends on netty)
 - direct memory(off-heap) is used for orders(fixed size on each field + version for easy upgrade)
 - order book will link to the direct memory with index
 - update direct memory for order status change, e.g. filled, etc
