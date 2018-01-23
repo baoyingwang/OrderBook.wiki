@@ -42,6 +42,41 @@ Comparing the current 1000+ us latency, 51 us is good enough currently.
 3. to make dev quick, I re-use FIX format. Because the performance of FIX message marshal/unmarshal is also ok. Marshal(obj->string): 1.6us, unmarshal(string->obj):2.3us. See : https://github.com/baoyingwang/QuickFixJTutorial/wiki/QFJ-performance
 Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
+## 20180123 
+
+### TCP/bgX.1/lt1.1 - diff background rate(1 client), with fixed latency rate 1 ord/second
+
+|us/TCP/bgX.1/lt1.1|bg50.1|bg500.1|bg5000.1|bg20000.1|bg50000.1|bg60000.1|bg70000.1|
+|--|--|--|--|--|--|--|--|
+|count|450|450|450|450|450|450|450|
+|mean|1402|1125|520|522|2031|2724|10831|
+|std|1331|837|910|385|2428|2825|24203|
+|min|365|364|258|295|367|335|345|
+|25%|756|676|333|392|920|1053|6195|
+|50%|1229|1009|378|449|1200|1860|8332|
+|75%|1744|1337|457|520|2026|3133|10279|
+|90%|2118|1662|593|663|4057|6120|13467|
+|95%|2560|2170|795|842|6745|9098|17906|
+|99%|5146|3702|2721|2444|13516|13842|79259|
+|max|16842|12722|15619|5576|21963|18337|456208|
+
+### TCP/bgX.10/lt1.1 - diff background rate (10 clients), with fixed latency rate 1 ord/second
+
+|us/TCP/bgX.10/lt1.1|bg50.10|bg500.10|bg5000.10|bg20000.10|bg50000.10|bg60000.10|bg70000.10|
+|--|--|--|--|--|--|--|--|
+|count|450|450|450|450|450|450|450|
+|mean|1262|1779|533|4151|45150|25044|65758|
+|std|979|6209|490|15150|25782|8966|36512|
+|min|360|329|272|318|418|559|767|
+|25%|620|646|368|460|29587|19648|45868|
+|50%|1179|932|428|667|43087|24317|67759|
+|75%|1586|1271|510|1513|56920|29631|87417|
+|90%|1953|1598|728|6383|72865|36308|106403|
+|95%|2532|2364|1011|13437|90925|40954|117545|
+|99%|3782|24834|2629|87705|127213|50873|141203|
+|max|13676|72910|7425|164101|202750|57489|330261|
+
+
 ## 20180120 - far better performance with 
 * revised the test tool
 1. single background java process for both bid and offer
