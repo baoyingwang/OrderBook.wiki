@@ -44,6 +44,10 @@ Comparing the current 1000+ us latency, 1~2 us is good enough currently.
 
 ## 20180123 
 
+The 70000 are not accurate, since it cannot afford such highload. It try to send with 70k, but finally just about 50k.
+Some 60000 are not accurate. For some configuration, it cannot afford 60k. 
+These(70k, 60k) should be removed from report, finally.
+
 ### TCP/bgX.1/lt1.1 - diff background rate(1 client), with fixed latency rate 1 ord/second
 
 |us/TCP/bgX.1/lt1.1|bg50.1|bg500.1|bg5000.1|bg20000.1|bg50000.1|bg60000.1|bg70000.1|
