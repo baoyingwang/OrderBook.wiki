@@ -34,6 +34,11 @@ Cos
 
 
 # Architecture - v1.1 - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
+
+The route of an order to matching engine
+TCP(vertx): read bytes from socket -> Q -> vertx event loop thread for matching
+FIX : read bytes from socket -> Q -> QFJ FIX message dispatcher -> Q (disruptor ring buffer-v1.0 or blocking Q of vertx event loop v1.1) -> disruptor thread-v1.0 or vertx event loop-v1.1 for matching
+
 see : https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.1
 It is a wrong direction to reduce the Q inside. Because
 1.the goal should be reduce e2e. The e2e is about 1~4 ms. But the Q will only cause a few us(20~50). We should focus on the main part of the time cost.
@@ -41,6 +46,7 @@ It is a wrong direction to reduce the Q inside. Because
 ![ME_1.1_architecture_20180118.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.1/ME_1.1_architecture_20180118.png)
 
 # Architecture - v1.0 (released) 
+
 ![ME_1.0_architecture_20180107.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_1.0/ME_1.0_architecture_20180107.png)
 
 Why not also use Disruptor on the output Q?
