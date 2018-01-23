@@ -36,8 +36,8 @@ Cos
 # Architecture - v1.1 - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
 
 The route of an order to matching engine
-TCP(vertx): read bytes from socket -> Q -> vertx event loop thread for matching
-FIX : read bytes from socket -> Q -> QFJ FIX message dispatcher -> Q (disruptor ring buffer-v1.0 or blocking Q of vertx event loop v1.1) -> disruptor thread-v1.0 or vertx event loop-v1.1 for matching
+* TCP(vertx): read bytes from socket -> Q -> vertx event loop thread for matching
+* FIX : read bytes from socket -> Q -> QFJ FIX message dispatcher -> Q (disruptor ring buffer-v1.0 or blocking Q of vertx event loop v1.1) -> disruptor thread-v1.0 or vertx event loop-v1.1 for matching
 
 see : https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.1
 It is a wrong direction to reduce the Q inside. Because
