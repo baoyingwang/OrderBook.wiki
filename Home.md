@@ -128,19 +128,9 @@ populateOB ../jars/BaoyingOrderBookFat.jar Offer USDJPY 123 6500
 populateOB ../jars/BaoyingOrderBookFat.jar Offer USDJPY 124 1500
 ```
 
-Send massive orders as background
+send a market order to update the order book
 ```
-e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Buy
-java -cp ${jarfile} baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_bid  -symbol USDJPY -side Bid   -qty 5 -ordType Market -d 600
-
-e.g. -d 600 seconds , 10 clients, 1000 orders per minute to Sell
-java -cp ${jarfile} baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 10 -ratePerMinute 1000 -client_prefix BACKGROUD_FIX_offer -symbol USDJPY -side Offer -qty 5 -ordType Market -d 600
-```
-
-Send those deals for latency test
-```
-java -cp ${jarfile} baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 1 -client_prefix 'LTC$$_FIX'  -symbol USDJPY -side Bid   -qty 5 -ordType Market -d 600
-java -cp ${jarfile} baoying.orderbook.testtool.FirstQFJClientBatch -clientNum 1 -ratePerMinute 1 -client_prefix 'LTC$$_FIX'  -symbol USDJPY -side Offer -qty 5 -ordType Market -d 600
+sendOrders ../jars/BaoyingOrderBookFat.jar baoying.orderbook.testtool.vertx.VertxClientRoundBatch "-clientNum 1 -ratePerMinute 10 -client_prefix Bank_XYZ -symbol USDJPY -side Offer -qty 2500 -ordType Market -d 5"
 ```
 
 Check the order book(empty if you don't place order), and place order(not yet supported)
