@@ -116,8 +116,24 @@ jar file /c/baoying.wang/ws/gitnas/OrderBook/build/distributions/BaoyingOrderBoo
 
 ```
 
+Place order by Restful API
+```
+e.g.
+http://localhost:8080/matching/place_order?client_entity=BankB&qty=2000&side=Offer
 
-Populate OrderBook
+symbol=USDJPY
+client_entity=BankAny, default BankA. A bank cannot match with itself
+side=Bid|Offer
+price=any price, default 126.0
+qty=any number, default 5000
+```
+
+Check the order book(empty if you don't place order)
+```
+http://localhost:8080/main.html
+```
+
+Populate OrderBook by scripts
 ```
 cd test_scripts
 source e2e.test.functions.sh
@@ -133,8 +149,7 @@ send a market order to update the order book
 sendOrders ../jars/BaoyingOrderBookFat.jar baoying.orderbook.testtool.vertx.VertxClientRoundBatch "-clientNum 1 -ratePerMinute 10 -client_prefix Bank_XYZ -symbol USDJPY -side Offer -qty 2500 -ordType Market -d 5"
 ```
 
-Check the order book(empty if you don't place order), and place order(not yet supported)
-http://localhost:8080/main.html
+
 
 
 Check latency test summary (empty if you don't place order)
