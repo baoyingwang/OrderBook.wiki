@@ -13,10 +13,12 @@ b) e2e: 20ms 95%
 
 note: matching priority - price then time.
 
-# Architecture - v1.2 (on the plan) - split OMS and MDS as separate service
-OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
-MDS - market data service.
-VertX EventBus can be considered for the communication between Matching Engine and OMS/MDS.
+# Architecture - v1.2 (on the plan) - more for production deployment, e.g. split OMS and MDS as separate service and fault tolerance
+
+* OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
+* MDS - market data service.
+
+design consideration : VertX EventBus can be considered for the communication between Matching Engine and OMS/MDS.
 note: why not consider ChronicleQ? Looks like only its enterprise version support tcp sync. Its communication version only support local file sync. Local file syncing does not makes sense for a distributed application.
 
 # Architecture - v1.1(almost done) - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
