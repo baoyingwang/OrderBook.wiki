@@ -11,6 +11,7 @@ v1 performance - 5000 order/second(bg50000.10_lt1.1 via FIX - persist OFF)
 a) match:2.5us 95%
 b) e2e: 20ms 95%  
 
+note: priority - price then time.
 
 # Architecture - v1.2 (on the plan) - split OMS and MDS as separate service
 OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
