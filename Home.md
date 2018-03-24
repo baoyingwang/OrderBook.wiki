@@ -12,28 +12,13 @@ a) match:2.5us 95%
 b) e2e: 20ms 95%  
 
 
+# Architecture - v1.2 (on the plan) - split OMS and MDS as separate service
+OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
+MDS - market data service.
+VertX EventBus can be considered for the communication between Matching Engine and OMS/MDS.
+note: why not consider ChronicleQ? Looks like only its enterprise version support tcp sync. Its communication version only support local file sync. Local file syncing does not makes sense for a distributed application.
 
-# Architecture - v2.0 - all bytes (on plan) 
-
-- receive order bytes from sockets (use NIO - netty with poll/select/etc, or maybe vertx since it depends on netty)
-- direct memory(off-heap) is used for orders(fixed size on each field + version for easy upgrade)
-- order book will link to the direct memory with index
-- update direct memory for order status change, e.g. filled, etc
-- clean the order after order completed(filled/rejected/...)
-
-Pro
-1. almost no GC, since off-heap memory operation
-2. save the time for thread context switch - single thread(or 2 threads) to process the orders. 
-3. minimize message marshal(to bytes)/unmarshal(to object). 
-
-Cos
-1. hard code since all bytes operation. It can be mitigated to wrap the byte operation in a single class
-2. NIO code is more difficult. It can be mitigated to use netty library
-3. Hard to support FIX. We have to introduce our own protocol to define.
-
-
-
-# Architecture - v1.1 - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
+# Architecture - v1.1(almost done) - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
 
 The route of an order to matching engine
 * TCP(vertx): read bytes from socket -> Q -> vertx event loop thread for matching
@@ -116,7 +101,14 @@ jar file /c/baoying.wang/ws/gitnas/OrderBook/build/distributions/BaoyingOrderBoo
 
 ```
 
-Place order by Restful API
+## Place order by Web
+Go to below url. A simple order placing feature is provided. Both aggregated order book and detailed order book are supported.  
+```
+http://localhost:8080/main.html
+```
+
+
+## Place order by Restful API
 ```
 e.g.
 http://localhost:8080/matching/place_order?client_entity=BankB&qty=2000&side=Offer
@@ -128,12 +120,15 @@ price=any price, default 126.0
 qty=any number, default 5000
 ```
 
-Check the order book(empty if you don't place order)
+## Check the order book(empty if you don't place order)
 ```
 http://localhost:8080/main.html
 ```
 
-Populate OrderBook by scripts
+## Check latency test summary (empty if you did not place order)
+http://localhost:8080/test_summary.html
+
+## Populate OrderBook by scripts
 ```
 cd test_scripts
 source e2e.test.functions.sh
@@ -144,17 +139,12 @@ populateOB ../jars/BaoyingOrderBookFat.jar Offer USDJPY 123 6500
 populateOB ../jars/BaoyingOrderBookFat.jar Offer USDJPY 124 1500
 ```
 
-send a market order to update the order book
+## send a market order to update the order book by scripts
 ```
+cd test_scripts
+source e2e.test.functions.sh
 sendOrders ../jars/BaoyingOrderBookFat.jar baoying.orderbook.testtool.vertx.VertxClientRoundBatch "-clientNum 1 -ratePerMinute 10 -client_prefix Bank_XYZ -symbol USDJPY -side Offer -qty 2500 -ordType Market -d 5"
 ```
 
-
-
-
-Check latency test summary (empty if you don't place order)
-http://localhost:8080/test_summary.html
-
-
-Load JMeter to send test deal, and check above links
+## Load JMeter to send test deal, and check above links
 see the JMeter file - OrderBook\src\test\resources\jmeter\OrderBook.jmx
