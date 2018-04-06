@@ -16,18 +16,17 @@
 
 # 如何使用浮点数
 
-总结一下就是：从外部（客户接口或者数据库）获得的数据，要先round后再处理. 发送到外部接口的数据要先round再发送。
+总结一下就是：从外部获得的数据，要先round后再处理. 发送到外部接口的数据要先round再发送。
 
 例如
 1. 从客户处拿来的浮点数，需要round之后再使用（不管你使用的是BigDecimal 还是 double)
 客户的数据可以通过多个方式到达我们的系统。但是基本都是网络数据流的方式。拿到数据以后，将数据进行统一的round，可以保证我们的所有数据的值的一致性，不会出现3.000000000000001， 和2.99999999999999999的情况，因为我们的round一般会是6位，甚至10位,都可以避免这个问题。
-例如FIX或Jason，获取字符串然后build BigDecimal再round。
+例如FIX或Jason，获取字符串然后build BigDecimal再round。需要转换为double的话，使用BigDecimal。见：https://stackoverflow.com/questions/22036885/round-a-double-in-java
 
 2. 发送给客户的浮点数先round一下，以保证一致性。
-例如FIX或者Jason，发double或者BigDecimal round为符合精度长度的字符串。
+例如FIX或者Jason，发double或者BigDecimal round为符合精度长度的字符串。见：https://stackoverflow.com/questions/153724/how-to-round-a-number-to-n-decimal-places-in-java （使用期望的java.math.RoundingMode, 文中为Ceiling )
 
 # 注意 - BigDecimal的 2.0 与 2.00 - does not equal.  false :new BigDecimal("2.0").equals(new BigDecimal("2.00"))
 
-
-
-
+# 注意 - 请严格区分安全(round 过的）与非安全（未round过）的浮点数
+可以使用变量名特别标注。参考Joe的那个关于安全数据的命名方式(哪本书来着？什么启示录？）
