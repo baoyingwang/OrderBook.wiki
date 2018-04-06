@@ -14,10 +14,17 @@
 # 内部表示 - Big Decimal or double
 如果你的系统对performance要求很高，而且数据处理的量很大，不要使用BigDecimal了，以避免内存开销。 但是，多大算大呢？我觉得百万级的日处理量，不算大。
 
-# 如果使用浮点数
+# 如何使用浮点数
 
+总结一下就是：从外部（客户接口或者数据库）获得的数据，要先round后再处理. 发送到外部接口的数据要先round再发送。
+
+例如
 1. 从客户处拿来的浮点数，需要round之后再使用（不管你使用的是BigDecimal 还是 double)
 客户的数据可以通过多个方式到达我们的系统。但是基本都是网络数据流的方式。拿到数据以后，将数据进行统一的round，可以保证我们的所有数据的值的一致性，不会出现3.000000000000001， 和2.99999999999999999的情况，因为我们的round一般会是6位，甚至10位,都可以避免这个问题。
+例如FIX或Jason，获取字符串然后build BigDecimal再round。
+
+2. 发送给客户的浮点数先round一下，以保证一致性。
+例如FIX或者Jason，发double或者BigDecimal round为符合精度长度的字符串。
 
 # 注意 - BigDecimal的 2.0 与 2.00 - does not equal.  false :new BigDecimal("2.0").equals(new BigDecimal("2.00"))
 
