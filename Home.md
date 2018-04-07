@@ -4,9 +4,11 @@ It is an OrderBook(Matching Engine). It supports
 * generate execution reports and market data
 * Web interface, FIX interface and TCP interface(for better performance)
 * the highlight is performance 
+
 v1.1 performance - 5000 order/second (bg50000.100_lt1.1 via TCP) - see https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.1
 a) match:4.4us 99% (2.2us 95%)
 b) e2e: 1.5ms 99%  (1.1 ms 95%)
+
 v1 performance - 5000 order/second(bg50000.10_lt1.1 via FIX - persist OFF)
 a) match:2.5us 95%
 b) e2e: 20ms 95%  
