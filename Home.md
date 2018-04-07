@@ -13,7 +13,7 @@ b) e2e: 20ms 95%
 
 note: matching priority - price then time.
 
-# Architecture - v1.2 (on the plan) - more for production deployment, e.g. split OMS and MDS as separate service and fault tolerance
+# Architecture - v2。0 (on the plan) - more for production deployment, e.g. split OMS and MDS as separate service; fault tolerance; data persistence, etc
 
 * OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
 * MDS - market data service.
