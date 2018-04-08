@@ -15,13 +15,14 @@ v1 performance - 5000 order/second(bg50000.10_lt1.1 via FIX - persist OFF)
 
 note: matching priority - price then time.
 
-# Architecture - v2。0 (on the plan) - more for production deployment, e.g. split OMS and MDS as separate service; fault tolerance; data persistence, etc
+# Architecture - v2.0 (on the plan) - more for production deployment, e.g. split OMS and MDS as separate service; fault tolerance; data persistence, etc
 
 * OMS - order management service. Validate client connection/credit/etc; Record execution result and support query;
 * MDS - market data service.
 
 design consideration : VertX EventBus can be considered for the communication between Matching Engine and OMS/MDS.
 note: why not consider ChronicleQ? Looks like only its enterprise version support tcp sync. Its communication version only support local file sync. Local file syncing does not makes sense for a distributed application.
+![ME_2.0_architecture_20180408.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_2.0/ME_2.0_architecture_20180408.png)
 
 # Architecture - v1.1(almost done) - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
 
