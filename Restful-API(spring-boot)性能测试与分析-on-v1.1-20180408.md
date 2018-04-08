@@ -3,36 +3,32 @@
 
 注意：测试用所生成的execution report只是在撮合引擎jvm内存处理，而没有被发送出来。market data也只有snapshot每3秒左右发送一次，如果打开了localhost:8080/main.html的话。但是真正的系统中，execution report要通过message bus, 或者restful response方法返回，将使系统performance低于这次的测试结果。
 
-注意：尝试把restful接口更改为直接返回execution report，但是performance downgrade的厉害。勉强支撑100/秒，200/秒都无法处理。
-同步返回execution report的代码如下
-```
-placeOrder(arguements ignored){
+# 测试结果
 
-	....some lines ignored
+先给出结果。有兴趣的话，再看后面的测试方法等。
 
-	final CountDownLatch latch = new CountDownLatch(1);
-	final List<OrderBook.MEExecutionReportMessageFlag> matchResult = new ArrayList<>();
-	_vertxContext.runOnContext((v)->{
+* 40个客户，5个或者default200个tomcat线程，支持5000 ord/second是没有问题的。
+* 但是无法达到6000/s，卡在5700/s左右上不去了需要调查是否测试工具问题。 因为没有测试报告中无error；内存100M， cpu15～20%等没看出问题。 6000/s还远没有达到网络瓶颈。
 
-		final List<OrderBook.MEExecutionReportMessageFlag> reports = _engine.matchOrder(originalOrder);
-		matchResult.addAll(reports);
-		latch.countDown();
+下面是default tomcat threads(max 200, real:67 http-nio) + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告
 
-	});
+|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
+|--|--|--|--|--|--|--|--|--|--|--|
+|place BACKGROUND - Offer order|274874|0|0|137|1.77|0.00%|2481.03619|443.85|499.11|183.2|
+|place BACKGROUND - Bid order|274841|0|0|138|1.75|0.00%|2480.76073|443.8|494.21|183.2|
+|place latency - Bid order|21|8|0|57|13.62|0.00%|0.19441|0.03|0.04|180|
+|TOTAL|549736|0|0|138|1.76|0.00%|4961.96408|887.68|993.36|183.2|
 
-	try {
-		latch.await(3, TimeUnit.SECONDS);
-	}catch (InterruptedException e){
-		log.error("interrupted while processing symbol:{}, client ordID:{}, ordID:{}", new Object[]{symbol,clientOrdID,orderID });
-	}
-	Gson gson = new GsonBuilder().create();
-	String jsonString = gson.toJson(matchResult);
-	return jsonString;
-	
-}
+结果上看，一切安好。无error，测试速率为4961，与5000的误差为 0.8%以内
 
-```
-从jvisulvm的cpu sample结果上，并无法明显看出这段代码占用过多时间。例如：在每秒100 ord压力下，测试22秒，某http-nio线程（共5个）调用place_order 2.7秒（10+%），其余时间为blockQueue.take(). 在这2.7秒中，countdownlatch await:2.1秒，toJason:0.4秒，log.info:0.1秒， runOnContext:0.1秒。 即这个countdownlatch的通知效率很低。
+下面是5 tomcat threads + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告. 基本与default tomcat thread报告一直，std dev略小，但是我觉得这个差距可以忽略。
+
+|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
+|--|--|--|--|--|--|--|--|--|--|--|
+|place BACKGROUND - Offer order|352115|0|0|72|1.29|0.00%|2492.83191|444.26|501.49|182.5|
+|place BACKGROUND - Bid order|352197|0|0|44|1.26|0.00%|2493.46539|444.37|496.75|182.5|
+|place latency - Bid order|24|1|0|3|0.76|0.00%|0.19996|0.04|0.04|179.4|
+|TOTAL|704336|0|0|72|1.28|0.00%|4986.41426|888.64|998.26|182.5|
 
 
 # 测试方法
@@ -94,30 +90,7 @@ placeOrder(arguements ignored){
 2. 错误/警告信息
 3. 系统资源使用情况，如cpu，heap，thread数量
 
-# 测试结果
 
-* 40个客户，5个或者default200个tomcat线程，支持5000 ord/second是没有问题的。
-* 但是无法达到6000/s，卡在5700/s左右上不去了需要调查是否测试工具问题。 因为没有测试报告中无error；内存100M， cpu15～20%等没看出问题。 6000/s还远没有达到网络瓶颈。
-
-下面是default tomcat threads(max 200, real:67 http-nio) + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告
-
-|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
-|--|--|--|--|--|--|--|--|--|--|--|
-|place BACKGROUND - Offer order|274874|0|0|137|1.77|0.00%|2481.03619|443.85|499.11|183.2|
-|place BACKGROUND - Bid order|274841|0|0|138|1.75|0.00%|2480.76073|443.8|494.21|183.2|
-|place latency - Bid order|21|8|0|57|13.62|0.00%|0.19441|0.03|0.04|180|
-|TOTAL|549736|0|0|138|1.76|0.00%|4961.96408|887.68|993.36|183.2|
-
-结果上看，一切安好。无error，测试速率为4961，与5000的误差为 0.8%以内
-
-下面是5 tomcat threads + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告. 基本与default tomcat thread报告一直，std dev略小，但是我觉得这个差距可以忽略。
-
-|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
-|--|--|--|--|--|--|--|--|--|--|--|
-|place BACKGROUND - Offer order|352115|0|0|72|1.29|0.00%|2492.83191|444.26|501.49|182.5|
-|place BACKGROUND - Bid order|352197|0|0|44|1.26|0.00%|2493.46539|444.37|496.75|182.5|
-|place latency - Bid order|24|1|0|3|0.76|0.00%|0.19996|0.04|0.04|179.4|
-|TOTAL|704336|0|0|72|1.28|0.00%|4986.41426|888.64|998.26|182.5|
 
 # 测试过程
 
@@ -129,7 +102,41 @@ placeOrder(arguements ignored){
 Spring Restful Tuning Tracking at 20180408 
 https://note.wiz.cn/web?dc=ef8dce79-e49a-400d-9413-8844a841be32&kb=&cmd=km%2C
 
+# 尝试试把restful接口更改为直接返回execution report
+
+但是performance downgrade的厉害。勉强支撑100/秒，200/秒都无法处理。
+同步返回execution report的代码如下
+```
+placeOrder(arguements ignored){
+
+	....some lines ignored
+
+	final CountDownLatch latch = new CountDownLatch(1);
+	final List<OrderBook.MEExecutionReportMessageFlag> matchResult = new ArrayList<>();
+	_vertxContext.runOnContext((v)->{
+
+		final List<OrderBook.MEExecutionReportMessageFlag> reports = _engine.matchOrder(originalOrder);
+		matchResult.addAll(reports);
+		latch.countDown();
+
+	});
+
+	try {
+		latch.await(3, TimeUnit.SECONDS);
+	}catch (InterruptedException e){
+		log.error("interrupted while processing symbol:{}, client ordID:{}, ordID:{}", new Object[]{symbol,clientOrdID,orderID });
+	}
+	Gson gson = new GsonBuilder().create();
+	String jsonString = gson.toJson(matchResult);
+	return jsonString;
+	
+}
+
+```
+从jvisulvm的cpu sample结果上，并无法明显看出这段代码占用过多时间。例如：在每秒100 ord压力下，测试22秒，某http-nio线程（共5个）调用place_order 2.7秒（10+%），其余时间为blockQueue.take(). 在这2.7秒中，countdownlatch await:2.1秒，toJason:0.4秒，log.info:0.1秒， runOnContext:0.1秒。 即这个countdownlatch的通知效率很低。
+
 # 下一步
 
-1. (middle)研究给系统增大压力到6000 以及更大。我怀疑jmeter是瓶颈；换一个测试工具试一下。不是high priority因为我觉得（直觉）5000 order/s可以应付大多数业务需求了。如果有这个测试的需求，可以继续做(交给专门的测试工程师？），否则可以放一放。
-2. (low)作为兴趣，研究为何在400个链接的情况下，Error那么多。是哪个环节导致了问题。怀疑是Spring那里卡住了。
+* (high) 研究能否直接高性能的直接返回match结果给restful接口。本文尝试过一次，但是效果很差。可以看一下vertx的restful接口的实现方式，是否有能有所改善。在将来v2.0的系统中，我们需要将execution report通过数据流的方式发送出去，如果能够通过restful response方式发送回去，将大大简化代码开发（前提是performance够用)
+* (middle)研究给系统增大压力到6000 以及更大。我怀疑jmeter是瓶颈；换一个测试工具试一下。不是high priority因为我觉得（直觉）5000 order/s可以应付大多数业务需求了。如果有这个测试的需求，可以继续做(交给专门的测试工程师？），否则可以放一放。
+* (low)作为兴趣，研究为何在400个链接的情况下，Error那么多。是哪个环节导致了问题。怀疑是Spring那里卡住了。
