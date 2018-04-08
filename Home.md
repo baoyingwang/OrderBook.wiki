@@ -7,11 +7,11 @@ It is an OrderBook(Matching Engine). It supports
 
 v1.1 performance - 5000 order/second (bg50000.100_lt1.1 via TCP) - see https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning-for-v1.1
 *  match:4.4us 99% (2.2us 95%)
-* e2e: 1.5ms 99%  (1.1 ms 95%)
+* end to end(by native TCP): 1.5ms 99%  (1.1 ms 95%)
 
 v1 performance - 5000 order/second(bg50000.10_lt1.1 via FIX - persist OFF)
 * match:2.5us 95%
-* e2e: 20ms 95%  
+* end to end(by FIX): 20ms 95%  
 
 note: matching priority - price then time.
 
