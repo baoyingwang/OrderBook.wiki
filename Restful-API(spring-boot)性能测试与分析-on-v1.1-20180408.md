@@ -65,9 +65,20 @@
 * 40个客户，5个或者default200个tomcat线程，支持5000 ord/second是没有问题的。
 * 但是无法达到6000/s，卡在5700/s左右上不去了需要调查是否测试工具问题。 因为没有测试报告中无error；内存100M， cpu15～20%等没看出问题。 6000/s还远没有达到网络瓶颈。
 
+下面是default tomcat threads(max 200, real:67 http-nio) + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告
 |Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
 |--|--|--|--|--|--|--|--|--|--|--|
 |place BACKGROUND - Offer order|274874|0|0|137|1.77|0.00%|2481.03619|443.85|499.11|183.2|
 |place BACKGROUND - Bid order|274841|0|0|138|1.75|0.00%|2480.76073|443.8|494.21|183.2|
 |place latency - Bid order|21|8|0|57|13.62|0.00%|0.19441|0.03|0.04|180|
 |TOTAL|549736|0|0|138|1.76|0.00%|4961.96408|887.68|993.36|183.2|
+
+结果上看，一切安好。无error，测试速率为4961，与5000的误差为 0.8%以内
+
+下面是5 tomcat threads + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告. 基本与default tomcat thread报告一直，std dev略小，但是我觉得这个差距可以忽略。
+|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
+|--|--|--|--|--|--|--|--|--|--|--|
+|place BACKGROUND - Offer order|352115|0|0|72|1.29|0.00%|2492.83191|444.26|501.49|182.5|
+|place BACKGROUND - Bid order|352197|0|0|44|1.26|0.00%|2493.46539|444.37|496.75|182.5|
+|place latency - Bid order|24|1|0|3|0.76|0.00%|0.19996|0.04|0.04|179.4|
+|TOTAL|704336|0|0|72|1.28|0.00%|4986.41426|888.64|998.26|182.5|
