@@ -4,6 +4,7 @@
 # 测试方法
 客户端：通过jmeter测试脚本模拟
 服务器端：直接通过Intellij启动MatchingEngine v1.1（为什么不build一个release package，再启动？因为懒...)
+都在同一台笔记本电脑上，所以netowrk 是loopback
 
 # 基本流程：
 启动服务器端之后，测试脚本将
@@ -29,3 +30,44 @@
 如果我们的业务线程直接基于tomcat的线程中运行，而且很慢，那么这个线程数大一些比较好。
 但是对于当前(v1.1)的撮合程序来说，速度极快(纳秒级), 其实多个线程并没有帮助。反而可能因为线程上下文切换而引起性能损失(暂时没有证据哦)
 
+3. log打印
+目前只打印了一条比较短的订单信息（e.g. 2018-04-08 15:14:27,022 INFO b.o.a.MatchingEngineWebWrapper [http-nio-8080-exec-2] received order request, symbol:USDJPY, client ordID:BACKGROUND-Buy_1523171168129_5352739, ordID:USDJPY_BACKGROUND-Buy_1523171168129_5352740)
+每次打印完，都将flush
+```
+        <!-- 
+            section : Rollover Strategies of  https://logging.apache.org/log4j/2.x/manual/appenders.html 
+            the bufferSize does not work, since immediateFlush is true(as default)
+        -->
+        <RollingFile name="RollingFile"
+                     fileName="log/${app_name}.log"
+                     filePattern="logarchive/${app_name}-%d{MM-dd-yyyy}.log.gz"
+                     ignoreExceptions="false"
+                     immediateFlush="true"
+                     bufferSize="8192000">
+            <PatternLayout>
+                <Pattern>%d %p %c{1.} [%t] %m%n</Pattern>
+            </PatternLayout>
+            <TimeBasedTriggeringPolicy />
+        </RollingFile>
+```
+正式生产环境中，我希望打印所有的输入输出消息。这些消息有助于我们线上问题排查，以及线上问题线下重现(通过replay这些消息）
+1. 收到的order详细信息打印出来
+2. 产生的每一条execution report打印出来
+3. 发送的每一条market data打印出来
+
+其他的只打印
+1. 启动/关闭过程过程
+2. 错误/警告信息
+3. 系统资源使用情况，如cpu，heap，thread数量
+
+# 测试结果
+
+* 40个客户，5个或者default200个tomcat线程，支持5000 ord/second是没有问题的。
+* 但是无法达到6000/s，卡在5700/s左右上不去了需要调查是否测试工具问题。 因为没有测试报告中无error；内存100M， cpu15～20%等没看出问题。 6000/s还远没有达到网络瓶颈。
+
+|Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
+| | | | | | | | | | | |
+|place BACKGROUND - Offer order|274874|0|0|137|1.77|0.00%|2481.03619|443.85|499.11|183.2|
+|place BACKGROUND - Bid order|274841|0|0|138|1.75|0.00%|2480.76073|443.8|494.21|183.2|
+|place latency - Bid order|21|8|0|57|13.62|0.00%|0.19441|0.03|0.04|180|
+|TOTAL|549736|0|0|138|1.76|0.00%|4961.96408|887.68|993.36|183.2
