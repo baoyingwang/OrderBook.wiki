@@ -22,7 +22,7 @@ note: matching priority - price then time.
 
 design consideration : VertX EventBus can be considered for the communication between Matching Engine and OMS/MDS.
 note: why not consider ChronicleQ? Looks like only its enterprise version support tcp sync. Its communication version only support local file sync. Local file syncing does not makes sense for a distributed application.
-![ME_2.0_architecture_20180408.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_2.0/ME_2.0_architecture_20180408.png)
+![ME_2.0_architecture_20180407.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_2.0/ME_2.0_architecture_20180407.png)
 
 # Architecture - v1.1(almost done) - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
 
