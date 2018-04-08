@@ -1,6 +1,39 @@
 # 介绍
-今天(20180408)对Web接口做了一次性能测试，并试图进行调优。这里记录一些有用的总结，以及这个过程的细节数据。
+今天(20180408)对Web接口做了一次性能测试，并试图进行调优。这里记录一些有用的总结，以及这个过程的细节数据。代码结构基本是，由spring boots restful接收order，交给vertx eventloop处理， restful接口直接返回（不等待成交结果).event loop处理完成后，发送到内部一个simple order message server上处理（当前版本不发出到其他系统）。
+
 注意：测试用所生成的execution report只是在撮合引擎jvm内存处理，而没有被发送出来。market data也只有snapshot每3秒左右发送一次，如果打开了localhost:8080/main.html的话。但是真正的系统中，execution report要通过message bus, 或者restful response方法返回，将使系统performance低于这次的测试结果。
+
+注意：尝试把restful接口更改为直接返回execution report，但是performance downgrade的厉害。勉强支撑100/秒，200/秒都无法处理。
+同步返回execution report的代码如下
+```
+placeOrder(arguements ignored){
+
+	....some lines ignored
+
+	final CountDownLatch latch = new CountDownLatch(1);
+	final List<OrderBook.MEExecutionReportMessageFlag> matchResult = new ArrayList<>();
+	_vertxContext.runOnContext((v)->{
+
+		final List<OrderBook.MEExecutionReportMessageFlag> reports = _engine.matchOrder(originalOrder);
+		matchResult.addAll(reports);
+		latch.countDown();
+
+	});
+
+	try {
+		latch.await(3, TimeUnit.SECONDS);
+	}catch (InterruptedException e){
+		log.error("interrupted while processing symbol:{}, client ordID:{}, ordID:{}", new Object[]{symbol,clientOrdID,orderID });
+	}
+	Gson gson = new GsonBuilder().create();
+	String jsonString = gson.toJson(matchResult);
+	return jsonString;
+	
+}
+
+```
+从jvisulvm的cpu sample结果上，并无法明显看出这段代码占用过多时间。例如：在每秒100 ord压力下，测试22秒，某http-nio线程（共5个）调用place_order 2.7秒（10+%），其余时间为blockQueue.take(). 在这2.7秒中，countdownlatch await:2.1秒，toJason:0.4秒，log.info:0.1秒， runOnContext:0.1秒。 即这个countdownlatch的通知效率很低。
+
 
 # 测试方法
 客户端：通过jmeter测试脚本模拟
