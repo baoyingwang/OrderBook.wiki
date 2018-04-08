@@ -66,6 +66,7 @@
 * 但是无法达到6000/s，卡在5700/s左右上不去了需要调查是否测试工具问题。 因为没有测试报告中无error；内存100M， cpu15～20%等没看出问题。 6000/s还远没有达到网络瓶颈。
 
 下面是default tomcat threads(max 200, real:67 http-nio) + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告
+
 |Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
 |--|--|--|--|--|--|--|--|--|--|--|
 |place BACKGROUND - Offer order|274874|0|0|137|1.77|0.00%|2481.03619|443.85|499.11|183.2|
