@@ -76,6 +76,7 @@
 结果上看，一切安好。无error，测试速率为4961，与5000的误差为 0.8%以内
 
 下面是5 tomcat threads + 40 clients(20 buy + 20 offer) + 5000 order/s的jmeter测试报告. 基本与default tomcat thread报告一直，std dev略小，但是我觉得这个差距可以忽略。
+
 |Label|# Samples|Average|Min|Max|Std. Dev.|Error %|Throughput|Received KB/sec|Sent KB/sec|Avg. Bytes|
 |--|--|--|--|--|--|--|--|--|--|--|
 |place BACKGROUND - Offer order|352115|0|0|72|1.29|0.00%|2492.83191|444.26|501.49|182.5|
