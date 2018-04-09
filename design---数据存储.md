@@ -26,5 +26,10 @@ execution_report
 7×24系统，如大众点评， 比特币交易。由于不存在周末关闭维护的window，无法关闭交易系统进行数据直接arcive. 所以，我们需要考虑其他的方式
 注意：其实有些系统是可以在深夜有很少客户的时候，进行archive。不过需要保证这个过程非常快才行(几分钟？），以尽量减少对可能客户的影响。
 
-常见的分库分表方式有水平/垂直切分。 这篇文章介绍很不错，我就不赘述了：大众点评订单系统分库分表实践 https://zhuanlan.zhihu.com/p/24036067
+常见的分库分表方式有水平/垂直切分。 
+很多出色的文章，如
+https://zhuanlan.zhihu.com/p/24036067 大众点评订单系统分库分表实践 by 美团点评技术团队
+https://www.jianshu.com/p/32b3e91aa22c 分库分表需要考虑的问题及方案 by jackcooper at 2017.02.08
+https://blog.csdn.net/bluishglc/article/details/6274841 数据库分库分表(sharding)系列 by bluishglc at 2011年03月24日
+
 
