@@ -57,32 +57,6 @@ Why not also use Disruptor on the output Q?
 
 For more images and test data see https://github.com/baoyingwang/OrderBook/wiki/Track-Performance-Tuning - section: Jan 7, 2018 - add e2e measurement (release v1.0 is defined since today)
  
-# Critical Aspects
-
-## performance
-1. v1.1 achieve much more better performance with TCP (rather than FIX). 
-
-But we have more things to do
-1. explain the output of v1.1 test output - useful_result_BaoyingOrderBookFat-v1.1_2018-01-20_085716.686.zip. How does the java process / sockets number impact the performance? 
-2. Any possible to be better? any idea?
-3. keep in mind, to achieve guarantee delivery, the performance maybe downgrade.
-
-## non-functional requirements - Guarantee Delivery, HA(single point failure), Error Handling, 
-1. Guarantee Delivery - how to send those skipped Execution Reports to the clients after they re-login?
-* a straight forward solution is to mark the delivery status in a in memory table. For any not-marked the ER in table(if any) will be sent to the related clients, with PossibleDup=Y. We have to consider 1) will it downgrade performance much? 2) how to work with HA.
-* note: if a messages is marked with FIX seq number, the message will be ensured delivery by FIX session(only when no-session-reset). But maybe the ERs do not trigger FIX seq change(can we trigger that somehow?).
-* note: the current v1.1 TCP does not support the seq number(FIX resend), yet.
-2. HA(single point failure) - how to quickly restore?
-* how?
-* e.g. share inbound messages with file: all inbound messages are written to a shared file(e.g. by ChronicleQ + SAN/NAS). The standby instance will read the file and re-build orderbook(and other state if any)
-* e.g. share the orderbook with file
-* ?
-3. Error Handling
-* how to identify and throttling the input, if the input rate is higher than the system load
-* how to failover(HA)? identify those manual operations if any, e.g. run some scripts to sync with clients(via email?).
-
-## functional requirements - OMS(order management service), MDS(market data service), and Credit Check Service, etc
-
 
 # How to use
 after clone, run below to build a package. Find the package at  home/build/distributions, e.g. BaoyingOrderBookFat-v1.1_2018-01-20_204648.673.zip
