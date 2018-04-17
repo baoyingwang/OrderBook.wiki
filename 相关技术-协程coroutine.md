@@ -15,20 +15,26 @@
 
 目前本project中的撮合引擎只是内存操作，使用协程也是很方便的。可以是代码更加好理解。
 
-1个简单例子 ： accept order and match
-*     协程 1 - match： match orderbook中所有可trade的交易，产生ER，然后yeild.
-*     caller ： 通过网络接收order，放到orderbook里，然后让match resume， 获取ER
-* 简单例子2 ：
-*     协程 1 - match ： 如上面例子
-*     协程 2 - order book snapshot : yeild, 计算orderbook snapshot, 并作为可使用的值， 继续yeild
-*     caller 1： 通过网络接收order，放到orderbook里，然后让match resume
-*     caller 2： 通过网络接收snapshot request, 让协程2 resume, 并返回snapshot
+下面是现在引入协程的理解
+例子1 - 使用协程接收订单/order请求
+* 协程 1 - match： match orderbook中所有可trade的交易，产生ER，然后yeild.
+* 调用者(caller) ： 通过网络接收order，放到orderbook里，然后让match resume， 获取ER
 
-问题： caller1 和 caller2能不能在不同的两个线程中？ 为什么？ 注意：对于一些语言（如lua? , javascript），没有这个问题，因为它只有一个线程。
+例子2 - 使用两个不同的协程接受订单/order请求，与行情数据请求
+* 协程 1 - match ： 如上面例子
+* 协程 2 - order book snapshot : yeild, 计算orderbook snapshot, 并作为可使用的值， 继续yeild
+* caller 1： 通过网络接收order，放到orderbook里，然后让match resume
+* caller 2： 通过网络接收snapshot request, 让协程2 resume, 并返回snapshot
+
+这代码简直非常简单/容易理解。当前撮合引擎使用了vertx的单线程避免了锁等操作，但是和协程的代码比起来，协程的代码更加符合对请求处理这个动态过程的解释。
+
+注意: caller 1 和 caller 2在同一个线程中.例如，使用vertx的话，是同一个verticle(则同样的evenloop/context)
+
+注意：对于一些语言（如lua? , javascript），没有这个问题，因为它只有一个线程。
 
 注意： html5 introduces web worker to javascript, to enable multi thread in javascript.
 
-这代码简直简单至极。即使使用vertx的单线程也没有上面代码简单清晰, 因为vertx还好考虑把多线程的限制虽然它claim单线程。
+
 
 * 问题： 这coroutine的状态保存在哪里了？
 
