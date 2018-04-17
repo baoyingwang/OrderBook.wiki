@@ -38,4 +38,9 @@
 
 * 问题： 这coroutine的状态保存在哪里了？
 
+# 一些问题
 
+Java 目前自身并没有内置支持协程。有些第三方的lib支持协程，通过运行时或者编译时修改字节码来实现。
+
+Scala支持coroutine http://storm-enroute.com/coroutines/docs/0.6/101/
+其文档写的很不错。
