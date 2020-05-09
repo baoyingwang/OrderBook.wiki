@@ -25,6 +25,12 @@ design consideration : VertX EventBus can be considered for the communication be
 note: why not consider ChronicleQ? Looks like only its enterprise version support tcp sync. Its communication version only support local file sync. Local file syncing does not makes sense for a distributed application.
 ![ME_2.0_architecture_20180407.png](https://raw.githubusercontent.com/wiki/baoyingwang/OrderBook/attachments/ME_2.0/ME_2.0_architecture_20180407.png)
 
+TODO:
+- replace gradle with maven - 1 day
+- manage current OrderBook with docker - 2 days
+- re-design the big picture with K8S and Cloud - 7 days
+- move the Orderbook to K8S and/or Clound step by step - ???
+
 # Architecture - v1.1(almost done) - add an interface with pure TCP without FIX store/IO overhead(ongoing) 
 
 The route of an order to matching engine
