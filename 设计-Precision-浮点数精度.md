@@ -26,10 +26,17 @@ One word on caution, I wouldn't do this again today unless I was really sure tha
 
 # 我的建议
 
-## 内部表示 - Big Decimal or double
+总之是一句话，application runtime时候，要明确精度已经是符合业务需求的，建议使用BigDecimal，如果你没有其他特别的业务处理。
+
+## Application Runtime内部表示 - Big Decimal or double
 有人说如果系统对performance要求很高，而且数据处理的量很大，不要使用BigDecimal了，以避免内存开销。 但是我暂时没有证据支持这种说法。而且，我觉得java的young gen gc还是很快的。而且我们是无法避免完全不使用BidDecimal的，因为在处理输入/输出数据时，需要使用。见下文。
 
 我个人还是建议直接使用BigDecimal的，因为它确实简化了内部处理。但是缺点是其同时一些内部计算代码很麻烦。但是，如果有复杂的计算，可以使用double来计算，然后将计算结果round一下保存为BigDecimal.
+
+## 数据库保存，以及从数据库load的数据是否需要在代码中round
+- save to db： 不需要： 如果数据库中使用浮点数类型,并且指定了小数位数（请这么做). 这样保存数据时，自动round。
+- load to app：如果内部使用BigDeimal，数据库如果使用精确精度，譬如mysql的decimal(m,n), oracle的number(m,n),精度是没有丢失的。 
+
 
 ## 如何使用浮点数
 
@@ -43,9 +50,6 @@ One word on caution, I wouldn't do this again today unless I was really sure tha
 2. 发送给客户的浮点数先round一下，以保证一致性。
 例如FIX或者Jason，发double或者BigDecimal round为符合精度长度的字符串。见：https://stackoverflow.com/questions/153724/how-to-round-a-number-to-n-decimal-places-in-java （使用期望的java.math.RoundingMode, 文中为Ceiling )
 
-## 向数据库保存数据，以及从数据库load的数据是否需要在代码中round
-保存： 不需要： 如果数据库中使用浮点数类型,并且指定了小数位数（请这么做). 这样保存数据时，自动round。
-load：如果内部使用BigDeimal，那么请round后再使用。 BigDecimalV.valueOf(theDoubleValue) 等。
 
 
 ## 注意 - BigDecimal的 2.0 与 2.00 - does not equal.  false :new BigDecimal("2.0").equals(new BigDecimal("2.00"))
